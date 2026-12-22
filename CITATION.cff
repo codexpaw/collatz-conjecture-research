@@ -1,20 +1,30 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite a specific repository version or its archived release."
-title: "Collatz Conjecture Research"
+message: "Cite this specific repository version or its archived release. The DOI for the current edition is assigned by Zenodo on publication."
+title: "Collatz Conjecture Research: English Mathematical Preprints and Proof Archive"
 type: software
-version: "2026.12.22"
-doi: "10.5281/zenodo.25530084"
+version: "2026.12.23"
+date-released: 2026-12-23
 authors:
   - name: "Collatz Conjecture Research Project"
 repository-code: "https://github.com/codexpaw/collatz-conjecture-research"
 url: "https://github.com/codexpaw/collatz-conjecture-research"
-abstract: "Research manuscripts and reproducible checks for the positive-integer Collatz conjecture, covering first landings, inverse trees, arithmetic restrictions, clock phases, and digit structure."
+abstract: "Research manuscripts and reproducible checks for the positive-integer Collatz conjecture. The English edition develops complete proofs of arithmetic and analytic rigidity, capped first-landing counts, and power-law first-hit depth, with an index of the original twenty studies and appendices."
 keywords:
   - Collatz conjecture
   - 3n+1 problem
   - Syracuse problem
   - hailstone sequences
   - integer dynamics
-  - Diophantine analysis
+  - natural boundaries
+  - multiplicative rank
   - inverse trees
+  - first hitting time
   - Lean
+references:
+  - type: software
+    title: "Collatz Conjecture Research (archived 2026.12.22 edition)"
+    authors:
+      - name: "Collatz Conjecture Research Project"
+    version: "2026.12.22"
+    doi: "10.5281/zenodo.25530084"
+    url: "https://doi.org/10.5281/zenodo.25530084"

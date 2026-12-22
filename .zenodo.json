@@ -1,0 +1,34 @@
+{
+  "title": "Collatz Conjecture Research: English Mathematical Preprints and Proof Archive",
+  "version": "2026.12.23",
+  "description": "<p>English research edition of the Collatz Conjecture Research Project (codexpaw). Three mathematical preprints present complete proofs of arithmetic and analytic rigidity of positive Collatz orbits, uniform capped first-landing and protected-component counts, and power-law first-hit depth on closed terminal-correction supports. The release includes the PDF manuscripts, LaTeX sources, an English guide to twenty original research studies and appendices, and reproducible numerical and selected Lean checks. Analytic inputs are cited explicitly; AI-assisted research and preparation are disclosed in the manuscripts. General Collatz convergence remains an open problem.</p><p>The three English manuscripts and English research guide use CC BY 4.0; existing repository materials retain their existing terms (see LICENSE-PAPERS.md). Previous archived edition: DOI 10.5281/zenodo.25530084.</p>",
+  "creators": [
+    {
+      "name": "Collatz Conjecture Research Project"
+    }
+  ],
+  "keywords": [
+    "Collatz conjecture",
+    "3n+1 problem",
+    "Syracuse problem",
+    "hailstone sequences",
+    "integer dynamics",
+    "natural boundaries",
+    "multiplicative rank",
+    "inverse trees",
+    "first hitting time",
+    "Lean"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25530084",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/codexpaw/collatz-conjecture-research",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
