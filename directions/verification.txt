@@ -1,0 +1,69 @@
+Python 3.14.4
+
+== gates ==
+N, affine rank, admissibility rank 4 2 4
+N, affine rank, admissibility rank 8 2 8
+N, affine rank, admissibility rank 16 2 16
+N, affine rank, admissibility rank 32 2 32
+N, affine rank, admissibility rank 64 2 64
+Convergent orbit from 27 (all odd states before 1) 41 2 41
+Disjoint blocks on orbit 27, 4 origins [(0, 6, 47), (6, 8, 161), (14, 10, 593)]
+Polynomial cut ranks for degrees 1..4 reached 2,3,4,5
+Square ranks N= 2 single / adjacent / opposite: 2 4 1
+Square ranks N= 3 single / adjacent / opposite: 3 9 1
+Square ranks N= 5 single / adjacent / opposite: 5 25 1
+
+== denominators ==
+seed 27 N 41 rank 39 row witnesses 38 peak bits 12
+seed 703 N 62 rank 57 row witnesses 56 peak bits 17
+seed 871 N 65 rank 62 row witnesses 60 peak bits 16
+seed 6171 N 96 rank 94 row witnesses 89 peak bits 19
+seed 77031 N 129 rank 126 row witnesses 120 peak bits 23
+seed 837799 N 195 rank 193 row witnesses 184 peak bits 30
+seed 4890328815 N 350 rank 347 row witnesses 342 peak bits 47
+seed 79228162514264337593543950335 N 350 rank 255 row witnesses 255 peak bits 152
+seed 1 N 1 rank 0 row witnesses 0 peak bits 1
+prime-power charge tests 6561
+synthetic exponents 50 79 (48, 43)
+synthetic exponents 50 75 (48, 46)
+synthetic exponents 50 50 (49, 49)
+synthetic exponents 100 158 (98, 93)
+synthetic exponents 100 150 (98, 96)
+synthetic exponents 100 100 (99, 99)
+synthetic exponents 200 316 (198, 192)
+synthetic exponents 200 300 (198, 196)
+synthetic exponents 200 200 (199, 199)
+old primes suffice for new powers, start/index/denominator/previous lcm: 145 14 117733 51175870114225844081362080629992175
+
+== contrasts ==
+seed | N | changed last step | nonzero contrast | exact rank | diagonal-dominance witnesses | gcd witnesses on v=1
+1 100 0 0 0 0 0
+3 100 2 1 1 1 0
+27 41 31 30 30 30 18
+27 100 31 30 30 30 18
+27 300 31 30 30 30 18
+703 62 49 47 47 47 26
+6171 96 71 70 70 70 42
+837799 195 148 146 146 146 82
+4890328815 350 264 262 262 262 163
+79228162514264337593543950335 95 95 93 93 93 85
+79228162514264337593543950335 350 288 286 286 286 174
+65536 actual and forced closures checked
+
+== tensor_test ==
+ATG error constants verified using integers
+1 100 0 signed unit minor, checked directly
+27 100 18 signed unit minor, checked directly
+27, first 6 witnesses (date, (coprime atom, threshold, sign)) [(39, (349342428761056463, 1, 1)), (38, (1025545145420441, 1, 1)), (32, (4140856074631, 1, -1)), (31, (256335416591, 1, -1)), (30, (197095039072441, 1, -1)), (28, (305849817001, 1, -1))]
+837799 195 82 signed unit minor, checked directly
+4890328815 350 163 signed unit minor, checked directly
+79228162514264337593543950335 95 85 signed unit minor, checked directly
+
+== pairs ==
+pair transitions checked: 142272
+strict return 11110101010 10111110010 2939 3773
+strict return 11110101100 10111110100 2683 3517
+concatenations of 9 blocks checked: 512
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Companion.not_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+All checks passed.

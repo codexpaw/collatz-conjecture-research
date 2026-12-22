@@ -1,0 +1,54 @@
+Python 3.14.4
+seed  N  d  C_bits   rules   H_direct
+1 16 2 0.00000000 1 0.00000000
+3 64 4 0.69259734 6 0.77944078
+3 512 4 0.13539981 6 0.14697618
+27 32 13 4.19263227 41 8.49311210
+27 64 13 4.95043781 81 10.14214656
+27 128 13 4.91061002 128 7.34224622
+703 64 17 4.62596177 71 10.80205512
+837799 128 31 5.34040227 131 12.89889159
+2^200-1 64 274 10.74556163 2017 10.82969654
+-1 32 32 0.00000000 1 0.00000000
+-5 32 32 0.91796997 2 1.63115872
+-17 32 32 2.62956961 12 5.25173991
+1/5 32 32 0.96687424 3 1.63115872
+1/7 32 32 1.09074174 3 2.01902803
+x y T raw_hamming ordinal_mismatches active counted_merge
+1 5 128 1 63 63 False
+13 16 128 125 63 125 False
+13 17 128 4 2 4 True
+7 11 128 123 62 123 False
+-1 -5 128 42 126 126 False
+-5 -17 128 57 73 100 False
+82 703 128 49 66 89 False
+2251799813685247 9007199254740991 128 41 44 59 False
+weighted 2-bit tables, exact MI and maximum clique 250
+one-step binary words 21844
+periodic prefixes with arbitrary tails 310
+signed orbit tables, parity vs binary 276
+eligible cut partitions, multiple groups 951 210
+signed unit pairs 1035
+all integer pairs including multiples of three and zero 961
+complement representatives, N / d / tested / equal 4 4 512 0
+complement representatives, N / d / tested / equal 4 5 1024 8
+complement representatives, N / d / tested / equal 4 6 2048 24
+complement representatives, N / d / tested / equal 5 6 8192 0
+complement representatives, N / d / tested / equal 5 7 16384 32
+complement representatives, N / d / tested / equal 5 8 32768 96
+N seed_bits depth C_max rules
+4 7 6 2.396782222 7
+5 9 8 3.022683189 11
+8 15 14 4.428072517 29
+16 31 30 6.579765291 121
+32 63 62 8.724054067 497
+64 127 126 10.829696544 2017
+128 255 254 12.898891594 8129
+long odd run, N / steps to a power of two / exponent 4 7 243
+long odd run, N / steps to a power of two / exponent 5 9 2187
+long odd run, N / steps to a power of two / exponent 6 11 19683
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Cuts.cutCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extremes.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extremes.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+All Round 5 finite tests and Lean checks passed.

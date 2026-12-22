@@ -1,0 +1,90 @@
+Python 3.14.4
+
+== trace ==
+odd map, mod 6 through mod 4374, and both endpoint residues: 25000 starts
+prefix realization: 29523 words
+finite capacity equals exhaustive binary cylinder counts: 180 tests
+affine lifts: 40800 tests
+
+== slices ==
+{'determinants': 49104, 'windows': 1364}
+k=1 words=1 raw_rank>=5 threshold_bits=6
+k=2 words=2 raw_rank>=7 threshold_bits=16
+k=3 words=3 raw_rank>=9 threshold_bits=28
+k=4 words=7 raw_rank>=11 threshold_bits=48
+k=5 words=12 raw_rank>=13 threshold_bits=68
+k=6 words=30 raw_rank>=15 threshold_bits=98
+k=7 words=85 raw_rank>=17 threshold_bits=139
+k=8 words=173 raw_rank>=19 threshold_bits=172
+Example 27, first five odd steps
+27 v 1 -> 41 transport -28 -42 core 7
+41 v 2 -> 31 transport 40 30 core 5
+31 v 1 -> 47 transport -32 -48 core 1
+47 v 1 -> 71 transport -48 -72 core 1
+71 v 1 -> 107 transport -72 -108 core 1
+
+== peak ==
+edges words rank_after_removing_2_and_3 max_uncertified_rows
+1 1 3 0
+2 2 5 0
+3 3 7 0
+4 7 9 0
+5 12 11 0
+6 30 10 4
+7 85 7 9
+8 173 3 15
+
+== bounds ==
+bracketed continued-fraction intervals: 3813
+finite widths: 46..199, minimum at 53 n floor 753110839881 bound > 0.2013615
+tail a,K,z,p,w: 21/10 1 1/4 1/5 200 margin > 4.034
+tail a,K,z,p,w: 143/10 256 7/250 41/2500 8192 margin > 1.052
+tail a,K,z,p,w: 1011/200 2 1/10 669/10000 8192 margin > 1.06
+asymptotic coefficient > 6649/100000
+height decoding checks: 206098
+
+== independent ==
+154 finite widths: independent Pascal count and greedy LP passed
+peak words through five edges: forward and backward generation agree
+
+== controls ==
+signed odd cycle: -1
+signed odd cycle: -5,-7
+signed odd cycle: -17,-25,-37,-55,-41,-61,-91
+positive rational words: 9021 nonintegral: 9013 largest denominator: 8382047
+Mersenne bits 2 forced v=1 transitions 1
+Mersenne bits 3 forced v=1 transitions 2
+Mersenne bits 7 forced v=1 transitions 6
+Mersenne bits 31 forced v=1 transitions 30
+Mersenne bits 127 forced v=1 transitions 126
+Mersenne bits 521 forced v=1 transitions 520
+Mersenne bits 4096 forced v=1 transitions 4095
+Mersenne bits 16384 forced v=1 transitions 16383
+
+== visibility ==
+mod 6 hidden unit cost 1 zero-rate limit >= 517 basis points; rate if p<=20% >= 0 /100000 nats per step
+mod 18 hidden unit cost 8 zero-rate limit >= 3038 basis points; rate if p<=20% >= 7469 /100000 nats per step
+mod 54 hidden unit cost 29 zero-rate limit >= 6127 basis points; rate if p<=20% >= 16509 /100000 nats per step
+mod 162 hidden unit cost 90 zero-rate limit >= 8308 basis points; rate if p<=20% >= 19560 /100000 nats per step
+mod 486 hidden unit cost 275 zero-rate limit >= 9375 basis points; rate if p<=20% >= 20745 /100000 nats per step
+sharp consecutive-low constructions: {2: 15, 6: 15, 18: 15, 54: 15, 162: 15}
+shifted inequalities checked for 10000 odd starts
+finite distinct-word AM-GM checks passed
+
+== Lean ==
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Slice.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.append_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.plain_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.hidden_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.common_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.decode_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.sharp_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.sharp_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.sharp_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.excursion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.mod18' depends on axioms: [propext, Classical.choice, Quot.sound]
+All checks passed.

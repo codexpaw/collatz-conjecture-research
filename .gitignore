@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+.lake/
+.venv/
+.env
+.env.*
+*.log
+*.zip
+
+# Private research activity log
+/研究进度.log

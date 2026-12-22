@@ -1,0 +1,62 @@
+Python 3.14.4
+ratio 2 floor times 10^12 = 1049107673653
+ratio 3 floor times 10^12 = 1052436022940
+ratio 4 floor times 10^12 = 1052664070968
+all rational bounds proved
+limiting ratio 2 1.049107673653
+limiting ratio 3 1.052436022941
+limiting ratio 4 1.052664070968
+limiting ratio 8 1.052680858237
+seed bits, count, odd fraction, cap: 5 70 0.58571 1.0
+add H/logN 1.68125 support 1808
+sub H/logN 1.68125 support 1808
+xor H/logN 1.646821 support 1630
+poly H/logN 1.991176 support 4769
+tri H/logN 1.999933 support 4899
+seed bits, count, odd fraction, cap: 10 90 0.61111 0.99679
+add H/logN 1.976006 support 7524
+sub H/logN 1.976006 support 7524
+xor H/logN 1.96801 support 7312
+poly H/logN 1.999734 support 8093
+tri H/logN 2.0 support 8100
+seed bits, count, odd fraction, cap: 20 190 0.64737 0.96779
+add H/logN 2.0 support 36100
+sub H/logN 2.0 support 36100
+xor H/logN 2.0 support 36100
+poly H/logN 2.0 support 36100
+tri H/logN 2.0 support 36100
+seed bits, count, odd fraction, cap: 200 150 1.0 0.48978
+add H/logN 2.0 support 22500
+sub H/logN 2.0 support 22500
+xor H/logN 2.0 support 22500
+poly H/logN 2.0 support 22500
+tri H/logN 2.0 support 22500
+pooled entropy / parity checks 40960
+compatible operations verified through 7 digits
+distinct nonzero ordered differences: 240 blocks
+radial inequality grid 7140
+unequal inputs and repeated states passed
+biased law on actual positive prefix classes 3 ratio 1.0792557508
+biased law on actual positive prefix classes 5 ratio 1.0792557508
+biased law on actual positive prefix classes 8 ratio 1.0792557508
+clock: seed N bits H(X) H(Z) H(raw XOR error) lower bound on any selector
+1 64 4 1.0 1.0 0.0 0.0
+3 64 12 1.39979 1.026771 0.779441 0.623719
+3 512 12 1.073727 1.000647 0.146976 0.130316
+27 64 16 6.0 4.802955 10.142147 2.130392
+-1 12 8 0.0 0.0 0.0 0.0
+-5 30 8 1.584963 1.584963 1.657743 0.271434
+-17 55 10 3.459432 3.459432 5.290817 0.671457
+1/5 40 12 1.584068 1.584962 1.61635 0.261575
+1/7 36 12 2.125815 2.007547 1.999306 0.213346
+1099511627775 36 70 5.169925 5.890054 9.084733 2.782594
+de Bruijn controls, output size equals input size: 4 8 16 32 64 128 256
+side information checks 216
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Digits.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Digits.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Digits.left_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Digits.right_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Digits.toggles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Digits.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Round 4 finite checks passed.
