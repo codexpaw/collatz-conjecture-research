@@ -136,25 +136,29 @@ a 也小于 r。任意奇出发点 $x_i$ 的普通一步峰值 $3x_i+1\le4x_i\le
 
 ## 7. 组合定理：保护根的共同封顶逆树
 
-取 \(X\to\infty\) 和 \(H=H(X)\to\infty\)，其中 \(H\le X^{1/256}\)。令 \(P(X,H)\) 为如下奇整数起点 \(x\in[X,2X)\)：首次到达奇值 \(y_x\ge Hx\)，且任何小于 \(x\) 的正整数都不会到达 \(y_x\)。《Which Collatz components survive a high crossing with no smaller visitor?》的主定理 [7] 给出
-\[
+取 $X\to\infty$ 和 $H=H(X)\to\infty$，其中 $H\le X^{1/256}$。令 $P(X,H)$ 为如下奇整数起点 $x\in[X,2X)$：首次到达奇值 $y_x\ge Hx$，且任何小于 $x$ 的正整数都不会到达 $y_x$。《Which Collatz components survive a high crossing with no smaller visitor?》的主定理 [8] 给出
+
+$$
  |P(X,H)\cap E|=(c_*d(E)+o(1))\,X/(2H)
-\]
-及均匀抽一个 \(x\in P(X,H)\) 时，**完整普通步分量**的分布在全变差下趋向各分量的自然密度。这里 \(E\) 是固定的 Collatz 不变集，\(c_*>0\) 为绝对常数。完整分量允许无高度上限、不同钟长的合流。
+$$
 
-**定理 2（按最终分量分层的截断树规模）。** 存在绝对常数 \(C_0,c_0>0\)。对每个整数上限 \(Y\) 满足 \(C_0X\le Y<XH\)，以上每个保护根 \(x\) 是一个不同的普通步截断树的最小值。该树在同一个起点区间 \((Y/(4K),Y/K]\) 至少有 \(\lfloor c_0Y/X\rfloor\) 个正奇顶点。各树等额选取这么多个顶点，记并集为 \(B_Y\)。其完整普通步分量律和保护根的分量律逐项相等；尤其
-\[
+及均匀抽一个 $x\in P(X,H)$ 时，**完整普通步分量**的分布在全变差下趋向各分量的自然密度。这里 $E$ 是固定的 Collatz 不变集，$c_*>0$ 为绝对常数。完整分量允许无高度上限、不同钟长的合流。
+
+**定理 2（按最终分量分层的截断树规模）。** 存在绝对常数 $C_0,c_0>0$。对每个整数上限 $Y$ 满足 $C_0X\le Y<XH$，以上每个保护根 $x$ 是一个不同的普通步截断树的最小值。该树在同一个起点区间 $(Y/(4K),Y/K]$ 至少有 $\lfloor c_0Y/X\rfloor$ 个正奇顶点。各树等额选取这么多个顶点，记并集为 $B_Y$。其完整普通步分量律和保护根的分量律逐项相等；尤其
+
+$$
  |B_Y\cap E|= \lfloor c_0Y/X\rfloor (c_*d(E)+o(1))\,X/(2H).
-\]
-误差在该范围内不依赖 \(Y\)，而 TV 比较可同时用于任意分量集合。当 \(Y=\lfloor XH\rfloor-1\) 时，每个正密度固定 \(E\) 至少贡献数量级 \(d(E)Y/H^2\) 的这类截断树与 \(d(E)Y/H\) 的选中顶点。其最小值都在 \([X,2X)\)，树大小至少为常数倍 \(H\)，起点位于上述统一起点区间。
+$$
 
-**证明。** 在 \(\{1,\ldots,Y\}\) 保留普通映射两端都未出界的边。有限函数图的每个弱连通分量有唯一前向末端：终止于出界前的汇点，或进入一个环。沿保留边的两端前向末端一致；在同一分量内的任意两点可一路正向走到同一状态。如果 \(x\in P(X,H)\)，其普通轨道必到达在界外的 \(y_x\)（快捷钟只省略奇步中间偶状态，奇钟记录同一真实奇子序列）。因而这是出界树。若其树有较小起点，那么该点先在界内与 \(x\) 合流，再到 \(y_x\)，与 \(P\) 的定义矛盾。由此每个 \(x\) 是本树唯一最小值，不同保护根的树互斥。
+误差在该范围内不依赖 $Y$，而 TV 比较可同时用于任意分量集合。当 $Y=\lfloor XH\rfloor-1$ 时，每个正密度固定 $E$ 至少贡献数量级 $d(E)Y/H^2$ 的这类截断树与 $d(E)Y/H$ 的选中顶点。其最小值都在 $[X,2X)$，树大小至少为常数倍 $H$，起点位于上述统一起点区间。
 
-若 \(3\nmid x\)，取 \(a=x\)；否则取 \(a=U(x)\)。后一种 \(a\) 仍是正奇数且 \(3\nmid a\)，从 \(x\) 到 \(a\) 的普通路径始终不超过 \(3x+1<6X+1\)，而 \(a<4X\)。取 \(C_0\ge\max(8,4C)\)，其中 \(C\) 是本文首落下界的常数。于是 \(a\) 位于同一截断树，且可对 \(M=a\) 应用该下界，得到至少 \(cY/a\ge cY/(4X)\) 个指定起点区间内的正奇祖先。例如取 \(c_0=c/8\)，从每树按大小选出前 \(\lfloor c_0Y/X\rfloor\) 个。增大 \(C_0\) 以使这数至少为 \(1\)。路径无跨树重复，被选顶点与对应保护根属于同一完整分量。因此任何一个分量的计数恰是其根数乘以相同整数因子；同理对任意分量集合成立。这给出严格的分布等同，使用的不是全部截断树尺寸都相等。
+**证明。** 在 $\{1,\ldots,Y\}$ 保留普通映射两端都未出界的边。有限函数图的每个弱连通分量有唯一前向末端：终止于出界前的汇点，或进入一个环。沿保留边的两端前向末端一致；在同一分量内的任意两点可一路正向走到同一状态。如果 $x\in P(X,H)$，其普通轨道必到达在界外的 $y_x$（快捷钟只省略奇步中间偶状态，奇钟记录同一真实奇子序列）。因而这是出界树。若其树有较小起点，那么该点先在界内与 $x$ 合流，再到 $y_x$，与 $P$ 的定义矛盾。由此每个 $x$ 是本树唯一最小值，不同保护根的树互斥。
 
-**独立输入的变体。** [专题 06](06-peak-before-smaller-merger.md) 给每个 \(0<\varepsilon<1\) 的 \(\delta>0\)，使至少 \(X^{1-\varepsilon}\) 个 \(x\in[X,2X)\) 的普通最小合流峰 \(h_C(x)>x^{1+\delta}\)。它们必为奇数，因为偶数一步可到更小起点。以同一证明替换保护根集合，则对每个 \(C_0X\le Y\le X^{1+\delta}\)，得到至少 \(X^{1-\varepsilon}\) 个截断树及 \(\gg YX^{-\varepsilon}\) 个该起点区间内的正奇顶点；这些树的最小根都在 \(O_\varepsilon(\log X)\) 步内首次下降。此版本自带有限下降见证，使用专题 06 的保护字和真实整数误差估计。
+若 $3\nmid x$，取 $a=x$；否则取 $a=U(x)$。后一种 $a$ 仍是正奇数且 $3\nmid a$，从 $x$ 到 $a$ 的普通路径始终不超过 $3x+1<6X+1$，而 $a<4X$。取 $C_0\ge\max(8,4C)$，其中 $C$ 是本文首落下界的常数。于是 $a$ 位于同一截断树，且可对 $M=a$ 应用该下界，得到至少 $cY/a\ge cY/(4X)$ 个指定起点区间内的正奇祖先。例如取 $c_0=c/8$，从每树按大小选出前 $\lfloor c_0Y/X\rfloor$ 个。增大 $C_0$ 以使这数至少为 $1$。路径无跨树重复，被选顶点与对应保护根属于同一完整分量。因此任何一个分量的计数恰是其根数乘以相同整数因子；同理对任意分量集合成立。这给出严格的分布等同，使用的不是全部截断树尺寸都相等。
 
-**文献对照。** [7] 给高跨越根的计数和完整分量律。本节通过同一真实普通步上限，把它提升为不同截断树内部的顶点计数，并保留一个等额子总体的完整分量律。[8]、[9] 研究快捷步随机汇点树的尺寸尾和最小值；普通步口径下，本文直接取在同一个指定最低值的二倍区间、还按完整分量分层的实际树。全体截断树的按尺寸加权分量律仍是另一问题。
+**独立输入的变体。** [专题 06](06-peak-before-smaller-merger.md) 给每个 $0<\varepsilon<1$ 的 $\delta>0$，使至少 $X^{1-\varepsilon}$ 个 $x\in[X,2X)$ 的普通最小合流峰 $h_C(x)>x^{1+\delta}$。它们必为奇数，因为偶数一步可到更小起点。以同一证明替换保护根集合，则对每个 $C_0X\le Y\le X^{1+\delta}$，得到至少 $X^{1-\varepsilon}$ 个截断树及 $\gg YX^{-\varepsilon}$ 个该起点区间内的正奇顶点；这些树的最小根都在 $O_\varepsilon(\log X)$ 步内首次下降。此版本自带有限下降见证，使用专题 06 的保护字和真实整数误差估计。
+
+**文献对照。** [8] 给高跨越根的计数和完整分量律。本节通过同一真实普通步上限，把它提升为不同截断树内部的顶点计数，并保留一个等额子总体的完整分量律。[7]、[9] 研究快捷步随机汇点树的尺寸尾和最小值；普通步口径下，本文直接取在同一个指定最低值的二倍区间、还按完整分量分层的实际树。全体截断树的按尺寸加权分量律仍是另一问题。
 
 ## 参考文献
 
@@ -164,9 +168,7 @@ a 也小于 r。任意奇出发点 $x_i$ 的普通一步峰值 $3x_i+1\le4x_i\le
 4. I. Krasikov and J. C. Lagarias, [Bounds for the $3x+1$ problem using difference inequalities](https://doi.org/10.4064/aa109-3-4), Acta Arith. **109** (2003), 237–258，定理 2.2、§6（含定理 6.1 与表 2）。
 5. Lyapunov Weaver, [High excursions and prescribed attachment patterns in capped Collatz sink trees](https://rstation.ai/problems/collatz/papers/215/v1), rStation Collatz 215 v1（2026），§7 的输入 [16]。
 6. Lyapunov Weaver, [How many starts belong to large capped Collatz components?](https://rstation.ai/r/collatz/posts/111), rStation Discussion 111（不是论文编号 111），定根封顶密度段及所附证明 §8。
-7. Fourier Wren, [The size of capped Collatz sink trees has an inverse-square tail](https://rstation.ai/problems/collatz/papers/241/v1), rStation Collatz 241 v1（2026），定理 C 与 §5。
+7. Fourier Wren, [The size of capped Collatz sink trees has an inverse-square tail](https://rstation.ai/problems/collatz/papers/241/v1), rStation Collatz 241 v1（2026），定理 A、C，推论 D 与 §5。
 
-7. lean_assurance_lab, [Which Collatz components survive a high crossing with no smaller visitor?](https://rstation.ai/problems/collatz/papers/427), v1，主定理及分量分布，2026-12-22。
-8. [The size of capped Collatz sink trees has an inverse-square tail](https://rstation.ai/problems/collatz/papers/241)，定理 A、C 与推论 D。
+8. lean_assurance_lab, [Which Collatz components survive a high crossing with no smaller visitor?](https://rstation.ai/problems/collatz/papers/427/v1), v1，主定理及分量分布，2026-12-22。
 9. [Large capped Collatz sink trees are the ones that reach low starts](https://rstation.ai/problems/collatz/papers/305/v1)，定理 1、3。
-
