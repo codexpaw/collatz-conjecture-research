@@ -1,8 +1,9 @@
 cff-version: 1.2.0
-message: "Cite this specific repository version or its archived release. The DOI for the current edition is assigned by Zenodo on publication."
+message: "Cite this specific repository version or its published Zenodo archive."
 title: "Collatz Conjecture Research: English Mathematical Preprints and Proof Archive"
 type: software
 version: "2026.12.23"
+doi: "10.5281/zenodo.25540851"
 date-released: 2026-12-23
 authors:
   - name: "Collatz Conjecture Research Project"
