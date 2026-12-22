@@ -131,6 +131,120 @@ def signed_replay(x, y, n):
     return x,lo,hi,flips,reflected
 
 
+def T(x):
+    return (3*x+1)//2 if x&1 else x//2
+
+
+def F(z,a):
+    return (3*z-a)//2 if z&1 else z//2
+
+
+def word_cycle(z,a):
+    x=z
+    word=[]
+    while not word or x!=z:
+        assert 0<x and len(word)<64
+        word.append(x&1)
+        x=F(x,a)
+    return word
+
+
+def coefficients(word):
+    P,C,Q=1,0,1
+    for b in word:
+        P,C,Q=3**b*P,3**b*C+b*Q,2*Q
+    return P,C,Q
+
+
+def fixed_layer(U,V,d):
+    r=3**abs(d)-1
+    q=(r&-r).bit_length()-1
+    W=U-3**d*V if d>0 else 3**(-d)*U-V
+    if W*d<=0 or W%(1<<q):
+        return None
+    return abs(W)>>q,r>>q,V if d>0 else U
+
+
+def planted(base,d,m):
+    r=3**abs(d)-1
+    q=(r&-r).bit_length()-1
+    A=r>>q
+    z=base*A
+    w=word_cycle(z,A)
+    L=len(w)*m
+    v=(1<<L)-base
+    assert v>0
+    x,y=(3**abs(d)*v+(z<<q),v)
+    if d<0:
+        x,y=y,x
+    z0=z
+    P,C,Q=coefficients(w)
+    assert (P-Q)*z==A*C
+    for b in w*m:
+        assert x%2==y%2==z%2==b
+        assert fixed_layer(x,y,d)==(z,A,min(x,y))
+        x,y,z=T(x),T(y),F(z,A)
+    assert z==z0
+    assert Q**m*(A*min(x,y)+z)==P**m*(A*v+z)
+    assert A*v+z==A*(1<<L)
+    assert min(x,y)%2!=z%2
+    return L
+
+
+def repetitions(x,y,Tf):
+    rows=[]
+    kx=ky=0
+    for _ in range(Tf+1):
+        rows.append((x,y,kx-ky))
+        kx+=x&1
+        ky+=y&1
+        x,y=T(x),T(y)
+    assert all(x!=y for x,y,_ in rows[:-1])
+    assert rows[-1][0]==rows[-1][1] and rows[-1][2]==0
+    H=max(max(x,y) for x,y,_ in rows)
+    B=max(abs(d) for _,_,d in rows)
+    test_count=0
+    i=0
+    longest=0
+    while i<Tf:
+        ld=rows[i][2]
+        if not ld:
+            i+=1
+            continue
+        layer=[]
+        j=i
+        while j<=Tf and rows[j][2]==ld:
+            dat=fixed_layer(*rows[j])
+            if dat is None:
+                break
+            layer.append(dat)
+            j+=1
+        i=max(i+1,j)
+        seen={}
+        for jj,(z,A,v) in enumerate(layer):
+            if z not in seen:
+                seen[z]=jj
+                continue
+            ss=seen[z]
+            L=jj-ss
+            m=(len(layer)-1-ss)//L
+            assert m>0
+            z0,A0,v0=layer[ss]
+            z1,A1,v1=layer[ss+m*L]
+            assert (z0,A0)==(z1,A1)
+            word=[u[0]%2 for u in layer[ss:jj]]
+            P,C,Q=coefficients(word)
+            assert (P-Q)*z==A*C
+            assert Q**m*(A*v1+z)==P**m*(A*v0+z)
+            assert (A*v0+z)%(Q**m)==0
+            assert A*v0+z<=2*(3**B)*H
+            assert m*L<=(A*v0+z).bit_length()-1
+            test_count+=1
+            longest=max(longest,m*L)
+            break
+    return test_count,longest
+
+
 if __name__=="__main__":
     exact_constants()
     examples=[(48226573423,48226573419,36,66068648102),
@@ -151,3 +265,13 @@ if __name__=="__main__":
     nc=signed_replay(48226573419,48226573423,36)
     assert any(d>0 for d in pc[4]) and any(d<0 for d in nc[4])
     print("bilateral drift: three real first-clock merges, both signs, and both same-layer zero crossings checked")
+
+    work=[planted(z,d,m) for D in range(1,6) for d in (-D,D)
+          for z in (1,5,17) for m in (1,4,10)]
+    pairs=[(48226573423,48226573419,36),(5424185780903,5424185780897,44),
+           (24952316880748539,24952316880748531,55),
+           (24952316880748539,24952316880748530,55),(315,312,11)]
+    paired=[repetitions(a,b,T) for x,y,T in pairs for a,b in ((x,y),(y,x))]
+    assert sum(n for n,_ in paired)>0
+    print(f"{len(work)} targeted signed-layer integer fixtures; longest sharp tenure {max(work)} steps.")
+    print(f"{len(paired)} actual counted merges; {sum(n for n,_ in paired)} internal repeats checked; longest {max(L for _,L in paired)} steps.")

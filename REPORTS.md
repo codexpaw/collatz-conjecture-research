@@ -25,7 +25,7 @@ Every manuscript has its own statement, proof and reproducibility entry. Reports
 | H3 | [较小来源合流筛的维数 / Parity-record dimension](h3-coalescence-parity-dimension.md) | 无界竞争钟筛保留临界维数；每个保留的有限记录可由收敛整数实现。 |
 | H4 | [二进条件熵与加法扩张 / Binary entropy and expansion](h4-binary-entropy-additive-expansion.md) | 显式逐位熵下界、低熵下降判据及时刻相加代价。 |
 | H5 | [奇事件分离与时刻相加 / Odd-event separation and information](h5-odd-event-information.md) | 多轨算术分离、精确互信息公式、规则数和极值分类。 |
-| H6 | [哈基米 I：有界漂移合流 / Hakimi I: Bounded drift](h6-hakimi-bounded-drift.md) | 任意固定双侧漂移带的负加数归约、距离上界与周期替代项。 |
+| H6 | [哈基米 I：有界漂移合流 / Hakimi I: Bounded drift](h6-hakimi-bounded-drift.md) | 任意固定双侧漂移带的负加数归约；真实峰值消去反射周期替代项，并在互异臂上给出实高度收缩。 |
 | H7 | [哈基米 II：六态散射与标度 / Hakimi II: Radix scattering](h7-hakimi-radix-scattering.md) | 六态门和守恒，周期点、确切标度周期、正负对称和矩阵迹。 |
 
 ## Technical appendices | 技术附录

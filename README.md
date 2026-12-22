@@ -9,7 +9,7 @@ Proofs, mathematical methods, and reproducible checks for the **Collatz conjectu
 ## Start here | 从这些结果读起
 
 - [First landings and protected capped components / 封顶首落与保护根分量](08-capped-first-landings.md)：统一的逐根线性计数；在同一普通步上限下放大不同截断树，同时追踪最终分量。
-- [Fixed-width drift and coalescence / 任意固定双侧奇步漂移带](h6-hakimi-bounded-drift.md)：把真实双轨的固定漂移层化为负加数轨道，得到起点差的多项式界与周期替代项。
+- [Fixed-width drift and coalescence / 任意固定双侧奇步漂移带](h6-hakimi-bounded-drift.md)：在给定漂移宽度和归一因子下界时，消去反射周期替代项，得到依赖错位数和真实峰值对数的距离界，不限制总钟长。
 - [Multiplicative rank / 移位乘法秩二](05-shifted-rank-two.md)：移位后的奇值在无限尾部只有至多二个乘法维度时，轨道会到达一。
 - [Peak before merger / 与更小起点合流所需的幂级峰](06-peak-before-smaller-merger.md)：大量实际整数在往后下降前，须先越过幂级高度，才能与任何较小起点合流。
 - [Base-six carries / 六进位散射与极化](h7-hakimi-radix-scattering.md)：六态门、标度图的周期分类，以及与[六进制和有理底 3/2 的数字账本](09-base6-polarization.md)的连接。
