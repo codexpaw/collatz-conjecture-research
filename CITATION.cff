@@ -1,9 +1,8 @@
 cff-version: 1.2.0
-message: "Cite this specific repository version or its published Zenodo archive."
+message: "Cite this specific revision or its corresponding Zenodo archive when available."
 title: "Collatz Conjecture Research: English Mathematical Preprints and Proof Archive"
 type: software
-version: "2026.12.23"
-doi: "10.5281/zenodo.25540851"
+version: "2026.12.23.1"
 date-released: 2026-12-23
 authors:
   - name: "Collatz Conjecture Research Project"
@@ -22,6 +21,13 @@ keywords:
   - first hitting time
   - Lean
 references:
+  - type: software
+    title: "Collatz Conjecture Research (archived 2026.12.23 edition)"
+    authors:
+      - name: "Collatz Conjecture Research Project"
+    version: "2026.12.23"
+    doi: "10.5281/zenodo.25540851"
+    url: "https://doi.org/10.5281/zenodo.25540851"
   - type: software
     title: "Collatz Conjecture Research (archived 2026.12.22 edition)"
     authors:
