@@ -8,7 +8,7 @@ Every manuscript has its own statement, proof and reproducibility entry. Reports
 |---|---|---|
 | 01 | [轨道生成函数的自然边界 / Orbit generating functions](01-orbit-generating-functions.md) | 非周期、正指数增长率有极限时，三种钟下的生成函数均有自然边界。 |
 | 02 | [有限深度原子容量 / Inverse-tree flow](02-inverse-tree-flow.md) | 任意有限割的正容量，及真实近尺度落点的次对数深度压缩。 |
-| 03 | [时钟相位识别最小值 / Orbit-minimum clock phase](03-orbit-minimum-clock-phase.md) | 用一个时钟的自然极限相位几乎处处读出轨道最小值。 |
+| 03 | [时钟相位识别最小值 / Orbit-minimum clock phase](03-orbit-minimum-clock-phase.md) | 单钟极限相位读出轨道最小值；固定根闭支撑给真实首达深度的逐编码和每尺度幂级下界。 |
 | 04 | [移动两倍指数包络 / Twofold growth envelope](04-twofold-growth-envelope.md) | 排除最终保持在固定两倍正指数包络内的正整数 Syracuse 轨道。 |
 | 05 | [移位乘法秩二 / Shifted rank two](05-shifted-rank-two.md) | 移位值的整个尾部乘法秩至多二时收敛，另给出 2、3 光滑移位分类。 |
 | 06 | [较小起点合流的幂级峰值 / Peak before merger](06-peak-before-smaller-merger.md) | 许多实际整数先过幂级峰，之后才与更小起点合流并实际下降。 |

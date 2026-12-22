@@ -8,6 +8,7 @@ Proofs, mathematical methods, and reproducible checks for the **Collatz conjectu
 
 ## Start here | 从这些结果读起
 
+- [Terminal phase and power-depth first hits / 终端相位与幂级首达](03-orbit-minimum-clock-phase.md)：一个时钟识别轨道最小值；固定根闭支撑上的慢首达门槛从次幂尺度推进到正幂尺度。
 - [First landings and protected capped components / 封顶首落与保护根分量](08-capped-first-landings.md)：统一的逐根线性计数；在同一普通步上限下放大不同截断树，同时追踪最终分量。
 - [Fixed-width drift and coalescence / 任意固定双侧奇步漂移带](h6-hakimi-bounded-drift.md)：在给定漂移宽度和归一因子下界时，消去反射周期替代项，得到依赖错位数和真实峰值对数的距离界，不限制总钟长。
 - [Multiplicative rank / 移位乘法秩二](05-shifted-rank-two.md)：移位后的奇值在无限尾部只有至多二个乘法维度时，轨道会到达一。
@@ -29,6 +30,7 @@ bash round5/check.sh
 python3 verification/base6.py
 python3 verification/bounded_drift.py
 python3 verification/radix_scale.py
+python3 verification/terminal_power_depth.py
 ~~~
 
 These commands check finite certificates, real trajectory examples and selected Lean lemmas. General proofs and exact literature inputs are stated in the papers.

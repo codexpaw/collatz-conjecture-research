@@ -6,6 +6,8 @@ A Single Clock Phase Identifies the Minimum of a Collatz Orbit
 
 **摘要。** 对正自然质量的最小值单元，证明其真实首达逆射线的终端对数修正律，在格 \(\mathbb Z+\log_2 3\,\mathbb Z\) 的平移下互奇异；同一单元与自己的任何非零格平移也互奇异。由此，快捷时钟或普通时钟中的任一个自然极限相位，几乎处处决定轨道最小值和未取模的终端变量。整体相位律与最小值 \(1\) 的条件律之间的概率总变差恰为 \(1-p_1\)。论证使用所列的首落、固定目标时钟和配对融合结果，以及本目录近尺度首落引理；该结论不证明 \(p_1=1\)，不排除逃逸轨道或非平凡环。
 
+**固定根闭支撑的强化。** 对 Lebesgue 几乎每个闭支撑点，其每条真实逆射线的最后低于给定尺度的深度满足统一的正幂下界，自身状态深度还有更强的幂级上极限；若闭支撑正测，每个大尺度都有幂级数量的幂级晚到首达源。见 §9。
+
 **主要新步骤。** 从真实、按整数区间取样的起点同时覆盖所有可能的相位配对。先界定候选同计数类的**期望个数**，再只测试各类第一次触到同计数的停时。这样能在几何高度网格求和，排除不同终端标签在共同日历反复换序；稳定的定深度高斯律则排除剩下的单侧配对。
 
 ## 1. 命题、坐标和输入
@@ -114,3 +116,96 @@ K_{t+j}(y)=K_t(\lfloor y/2^j\rfloor)\quad (0\le j\le R_N), \tag{4}
 - [Fourier Wren, *Collatz orbits from a dyadic block*, #7 v3](https://rstation.ai/problems/collatz/papers/7/v3)，§3、引理 4、命题 5–6；具体使用本目录《02-inverse-tree-flow.md》附录 A.1 的近尺度真实整数落点版。那篇附录 A.2 的流构造和原子容量不是本文输入。
 
 公开检索未发现与 (2) 相同的定理。计算不承担本报告的任何渐近结论；这里给的是基于所列输入的数学证明，没有把引用的预印本重证为无条件结论。
+
+## 9. 固定根首达闭支撑的幂级深度
+
+**结论。** 固定正奇根 $a$，记 $J_a(x)$ 为奇到奇映射首次到 $a$ 的深度。沿每条真实无限首达逆射线 $(X_i)_{i\ge0}$，令 $X_0=a$，$J_a(X_i)=i$；令 $N(Q)=\max\{i:X_i\le Q\}$，其中 $Q\ge a$。设
+$$
+\alpha=1-h_2(\log_3 2)=0.0500444728\ldots,\qquad
+\Gamma=\frac{\alpha^2}{1-\alpha}=0.0026363857\ldots,
+$$
+其中 $h_2$ 为以 $2$ 为底的二元熵。$K_a$ 是所有有限首达修正量 $R_x$ 的实数闭包，见下述坐标。
+
+在 [#175 v1](https://rstation.ai/problems/collatz/papers/175/v1) §3–5 的已列分析输入下，有一个依赖 $a$ 的 Lebesgue 零集，使这个零集之外的每个 $z\in K_a$ 都有无限首达编码，而且对 $z$ 的**每一条**这样的编码，
+$$
+\liminf_{Q\to\infty}\frac{\log N(Q)}{\log Q}\ge\Gamma,
+\qquad
+\limsup_{i\to\infty}\frac{\log i}{\log X_i}\ge\alpha. \tag{9.1}
+$$
+若 $|K_a|>0$，则任取 $0<\kappa<\alpha$ 和 $0<\gamma<\Gamma$，有 $c>0$，使每个充分大的 $Y$ 都有至少 $c Y^\kappa$ 个不同正奇数 $x\le Y$，满足 $3\nmid x$ 且
+$$Y^\gamma<J_a(x)<\infty. \tag{9.2}$$
+例如，若首达盆有统一的 $J_a(x)=O(x^\xi)$，其中 $\xi<\alpha$，则 $K_a$ 的 Lebesgue 测度为零。在根 $1$，使用 #175 §6 所列的 Leen 闭支撑识别，可将该结论转至自然终端修正的闭支撑。这里研究的是闭支撑上的 Lebesgue 典型点；它与 §1–8 的自然逆射线概率律是不同的取样对象。
+
+### 9.1 实际前向压缩与相位例外集
+
+允许先从偶数出发。对首次到 $a$ 的任一正整数 $x$，记 $H_a(x)$ 为快捷钟首达时长，$j_a(x)$ 为其此前奇步数，并令
+$$
+A_x=3^{j_a(x)}2^{-H_a(x)},\qquad R_x=a-A_xx.
+$$
+仿射公式给 $R_x\ge0$，因此 $A_x\le a/x$。对奇源，$j_a(x)=J_a(x)$；沿逆射线写 $A_i=A_{X_i}$、$R_i=R_{X_i}$，就有 $R_0=0$、$R_i-R_{i-1}=A_i/3$，及 $z=R_\infty$。 每条首达射线的奇态都互异。使用 #175 §3 式 (B)（从互异轨道的区间稀疏界作八度求和），对每个 $0<\sigma<\alpha$ 一致有
+$$
+ \sum_{i:X_i>U} A_i/3\le C_{a,\sigma}U^{-\sigma}\quad(U\ge1),\qquad A_iX_i\ge b_a>0. \tag{9.3}
+$$
+后一条来自 $A_iX_i/a=\prod_{h=1}^i(1+1/(3X_h))^{-1}$：式 (B) 在 $U=1$ 给倒数和的统一上界，状态 $1$ 至多出现一次。两条界都对所有有限首达前缀成立，并对每条无限射线取单调极限。
+
+对 $0<\beta<\alpha$，设 $I_x^\beta=[R_x,R_x+A_xx^\beta]$。存在常数 $B_\beta$ 和 Borel 零集 $E_{a,\beta}$，使对每个 $z\notin E_{a,\beta}$，有有限的 $D_{a,\beta}(z)\ge0$，满足
+$$
+ z\in I_x^\beta,\ H_a(x)<\infty\quad\Longrightarrow\quad
+ H_a(x)\le B_\beta\log x+D_{a,\beta}(z). \tag{9.4}
+$$
+证明如下。写 $k_t$ 为从 $x$ 发出的前 $t$ 步奇数个数，$g_t=3^{k_t}2^{-t}$。选 $p\in(1/2,\log_3 2)$，使 $\rho=1-h_2(p)>\beta$；再选 $0<\delta<1$ 使 $p\log_2 3<1-\delta$。在整数八度 $[2^m,2^{m+1})$，若 $g_t$ 在前 $m$ 步一直未跌至严格小于 $x^{-\delta}$，则
+$$k_m\log_2 3\ge m-\delta\log_2 x>(1-\delta)m-\delta.$$
+因此对充分大的 $m$ 有 $k_m\ge pm$。二进奇偶词在一个模 $2^m$ 周期内各出现一次：把一个起点加 $2^m$，其前 $m$ 位不变，第 $m$ 个状态相差奇数 $3^{k_m}$，故下一个奇偶位翻转。由此归纳，并以二项分布的 Chernoff 界计数，整八度未跌落源数至多 $2^{(1-\rho)m}$。这一计数是在全部整数中做的，不对已有首达条件重新加概率。每个既未跌落又能到 $a$ 的源的区间长度 $\le a\,2^{(\beta-1)m}$；逐八度相加有 $\sum_m O_a(2^{-(\rho-\beta)m})<\infty$。取这些区间的上极限，即可作为 $E_{a,\beta}$。
+
+对其余大源，令 $t$ 为首次 $g_t<x^{-\delta}$ 的时刻，$y=T^t(x)$。跌落只能由偶步产生，所以 $x^{-\delta}/2\le g_t<x^{-\delta}$。以 $a_i=\mathbf1_{\{T^i(x)\text{ 奇}\}}$ 记实际奇偶位，精确展开给
+$$
+ y=g_t x+e,\qquad e=g_t\sum_{i<t}\frac{a_i}{3g_i},\qquad 0\le e\le t/3 .
+$$
+末界使用所有 $i<t$ 的 $g_i\ge x^{-\delta}$。从 $x$ 到 $y$ 的全部状态至少为 $x^{1-\delta}/2$，对充分大的 $x$ 这超过固定根 $a$，故确实保留同一次**首次**到达。于是 $H_a(y)=H_a(x)-t$、$A_y=A_x/g_t$、$R_y=R_x-A_y e$。又有
+$$
+y^\beta-g_tx^\beta\ \ge\ x^\beta g_t^\beta(1-g_t^{\,1-\beta})
+ \ \gg_\beta\ x^{\beta(1-\delta)}\ \ge\ e
+$$
+（只要求 $x$ 超过固定阈值）。这给整个区间的包含 $I_x^\beta\subseteq I_y^\beta$。同时 $y\le x^{1-\delta}+t/3\le x^{1-\delta/2}$、$t\le m\le\log_2 x$。给定 $z\notin E_{a,\beta}$，足够大的源只要区间含 $z$ 就不是未跌落源，因此可沿真实前缀反复压缩。各段时间之和至多 $(2/\delta)\log_2 x$，余下的首达时间由有首达的小源的有限最大值控制，证明 (9.4)。可将 $D_{a,\beta}(z)$ 取为所有区间含 $z$ 的首达源的 $(H_a(x)-B_\beta\log x)_+$ 的上确界；其为可测函数，且在该零集外有限。
+
+### 9.2 每一大尺度的幂深度
+
+用 #175 §4 的截断对数望远镜。记其同一非负可测函数之和为 $\Psi_{Q,L}(z)=\sum_{i\le L}\psi_{i,Q}(z)$，即对深度 $i$、源不超过 $Q$ 的有限首达字，在 $R_x<z$ 时取 $\log(1+A_x/(3(z-R_x)))$ 的上确界，无字则取零。#175 式 (5) 给
+$$
+\int_0^a\Psi_{Q,L}(z)\,dz
+ \ll_a \sqrt{\log(2Q)}\,[1+\log(2L)+\log(2\log(2Q))].
+$$
+其式 (9) 给：固定 $0<\sigma_0<\alpha$、$z_0>0$，若 $z\ge z_0$ 有任何编码满足 $N(Q)\le L$，则
+$$
+\Psi_{Q,L}(z)\ge \sigma_0\log Q-O_{a,\sigma_0,z_0}(1).
+$$
+此处只需所引文的有界首达字覆盖、统一倒数尾界和计数同步输入。取 $L=\lceil(B_\beta+1)\log Q\rceil$。对每个大 $Q$，允许**任意一条**编码过早的相位都包含于同一个可测的坏集合
+$$
+\{z\in[z_0,a]:\Psi_{Q,L}(z)\ge(\sigma_0/2)\log Q\},
+$$
+其长度为 $O_{a,\beta,\sigma_0,z_0}((\log\log Q)/\sqrt{\log Q})$。取 $Q_k=\lceil\exp(k^3)\rceil$ 可求和。由 Borel–Cantelli 和 $z_0\downarrow0$ 的可数选择，除一个统一零集外，对每条编码最终都满足 $N(Q_k)>L$。#175 §3 的紧化给除可数有限坐标外的 $K_a$ 点至少一条无限首达编码。
+
+固定一个这样的 $z$，也去掉 (9.4) 的零集。对这些大 $Q=Q_k$，令 $n=N(Q)$。有 $n>L>B_\beta\log Q+D_{a,\beta}(z)$，且 $X_n\le Q$。若 $z$ 属于 $I_{X_n}^{\beta}$，(9.4) 就会给矛盾，因为 $H_a(X_n)\ge n$。由于 $z>R_n$，(9.3) 给
+$$
+ z-R_n>A_n X_n^\beta\ge b_a Q^{\beta-1}. \tag{9.5}
+$$
+选择 $0<\sigma'<\alpha$ 及 $s>(1-\beta)/\sigma'$，并设 $Y=Q^s$。从 $n$ 往外所有 $X_i>Q$。其中 $X_i>Y$ 的总修正 $\sum A_i/3$ 由 (9.3) 为 $O_{a,\sigma'}(Y^{-\sigma'})=o(Q^{\beta-1})$；每个 $Q<X_i\le Y$ 的修正不超过 $a/(3Q)$。因此至少有 $c_a Q^\beta$ 个这样的真实奇态，$N(Y)\ge c_a Q^\beta$。用 $N$ 的单调性及 $\log Q_{k+1}/\log Q_k\to1$，将 $Y_k=Q_k^s$ 上的下界插到全部足够大实尺度，得到 $\liminf_{Q\to\infty}\log N(Q)/\log Q\ge\beta/s$。让 $\beta,\sigma'\uparrow\alpha$、$s\downarrow(1-\alpha)/\alpha$（用可数列且始终保留严格不等式），得到 (9.1) 的第一式。
+
+同一证明也给 (9.2) 的每尺度计数。若 $\ell=|K_a|>0$，选 $z_0>0$ 保留至少 $3\ell/4$ 的长度，再截断可测的 $D_{a,\beta}(z)$ 于某个常数，使保留长度至少 $\ell/2$。对**每个**足够大的实 $Q$，去掉上面的过早坏集合后仍有至少 $\ell/4$ 的长度；由统一的截断，(9.5) 在这里成立。使 $\beta/s>\gamma$，取 $Q=Y^{1/s}$。末次 $X_i\le Y$ 的点 $x=X_{N(Y)}$ 是实际奇首达源，且 $3\nmid x$，因为下一逆步要求 $2^g x\equiv1\pmod3$。其后全部状态 $>Y$，所以 (9.3) 让这个 $x$ 覆盖的相位落在 $[R_x,R_x+C_{a,\kappa}Y^{-\kappa}]$。同一个 $x$ 只有一条到 $a$ 的正向首达路径，只产生一个这样的区间。覆盖至少 $\ell/4$ 的长度便给至少 $cY^\kappa$ 个不同的源；当前用来切去高尾的 $\sigma'$ 与本处计数的 $\kappa$ 可独立取值。
+
+### 9.3 后缀最小值给更强的上极限
+
+在上面的统一满测集合内，如果某条编码有 $\limsup \log i/\log X_i<\alpha$，选 $0<\xi<\beta<\alpha$ 使最终 $i\le X_i^\xi$，其中 $\beta$ 取自需排除 (9.4) 例外集的同一个可数序列。选 $1<d<1/\xi$。由于 $X_i/i^d\to\infty$，对每个充分大的 $j$，可在 $i\ge j$ 选实际后缀最小点 $n$，使 $X_n/n^d\le X_i/i^d$ 对所有 $i\ge j$ 成立。利用 $A_iX_i$ 从不增，
+$$
+\frac{z-R_n}{A_n}\le\frac13\sum_{i>n}\frac{X_n}{X_i}
+ \le\frac13\sum_{i>n}(n/i)^d\le\frac{n}{3(d-1)}\le X_n^\beta
+$$
+对足够大的 $n$ 成立。因而 (9.4) 给 $n\le B_\beta\log X_n+D_{a,\beta}(z)$。同时后缀最小性给 $X_n\le X_j(n/j)^d$，所以
+$$
+n\le B_\beta\log X_j+B_\beta d\log n+D_{a,\beta}(z).
+$$
+吸收 $\log n$，对所有大 $j$ 有 $j\le n=O_{a,\beta,d,z}(\log X_j)$。于是 $N(Q)=O(\log Q)$，与 (9.1) 的第一式相抵，得到第二式。这同时给前述统一 $O(x^\xi)$ 首达上界 的零测推论。
+
+**与最近结果对照。** #175 定理 2 和式 (3) 在闭支撑上给的是 $\exp(b\sqrt{\log x})$ 尺度的慢首达必要条件。本节以真实前向压缩替代单纯的固定奇深度覆盖，通过可求和的相位例外集、真实尾质量计数和后缀最小值，得到每尺度和逐编码两种幂级结论；保留 #175 (B)、(5)、(9) 作为分析输入。关于算术薄集的 [#428](https://rstation.ai/problems/collatz/papers/428) 使用有限深真实落点及末端观测分布的转移，和这里对固定根**闭支撑**的首达深度量词不同。闭支撑是否正测仍是独立问题。
+
+**复算入口。** 见 [terminal_power_depth.py](verification/terminal_power_depth.py)。完全整数及有理数测试核对首次跌落、目标前停止及整个实区间的包含；无限尺度结论来自以上证明，不依赖测试。
