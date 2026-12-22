@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\U}{\mathcal U}\newcommand{\T}{\mathcal T}
+\newcommand{\val}{\nu}\newcommand{\osc}{\operatorname{osc}}
+\title{Arithmetic and Analytic Rigidity of Positive Collatz Orbits\\\large Natural boundaries, moving exponential envelopes, and shifted multiplicative rank}
+\author{Collatz Conjecture Research Project\\\small \texttt{codexpaw}}
+\date{December 2026}
+\hypersetup{pdftitle={Arithmetic and Analytic Rigidity of Positive Collatz Orbits},pdfauthor={Collatz Conjecture Research Project (codexpaw)},pdfsubject={Natural boundaries, moving exponential envelopes, shifted multiplicative rank},pdfkeywords={Collatz conjecture, 3x+1 problem, Syracuse map, hailstone sequences}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish three rigidity phenomena for positive integer Collatz trajectories. First, any aperiodic trajectory with a positive exponential growth-rate limit has its orbit generating function bounded by a natural boundary, in each of the ordinary, shortcut and odd-state clocks. The argument combines divisibility of Hankel determinants with a classical analytic estimate and an exact affine variation-of-constants formula. Second, a positive Syracuse orbit cannot remain within any moving twofold exponential envelope; for irrational detrended slope, a continued-fraction sequence of windows forces quantitative oscillation beyond a factor of two. Third, an infinite tail whose shifted odd states generate a multiplicative group of rank at most two converges to one. The shift introduces an exact valley-reset identity that yields a complete classification of trajectories with shifts supported on the primes two and three. These results concern actual integer trajectories and provide complementary analytic and arithmetic constraints on possible exceptions to the Collatz conjecture.
+\end{abstract}
+\noindent\textbf{Keywords:} Collatz conjecture; $3x+1$ problem; Syracuse map; hailstone sequence; natural boundary; Hankel determinants; continued fractions; multiplicative rank; smooth numbers.
+\par\noindent\textbf{MSC 2020:} 11B83, 11J70, 30B10, 37P99.
+\section{Introduction}
+Let the ordinary map take an even integer to $x/2$ and an odd integer to $3x+1$. The shortcut map $\T$ replaces an odd step by $(3x+1)/2$. On positive odd integers, the Syracuse map is
+\[
+\U(y)=\frac{3y+1}{2^{\val_2(3y+1)}}.
+\]
+Here $\val_p$ denotes the prime valuation. A trajectory is called aperiodic when it is not eventually periodic. Since the maps are deterministic, positive aperiodic trajectories have pairwise distinct values and tend to infinity.
+
+The central theme is that coarse growth descriptions become rigid when combined with exact integrality. The first result uses the exponentially small normalized Hankel determinant upper bound associated with analytic continuation. The second converts a narrow real-valued height envelope into a mechanical gap word and then uses a modular constraint on endpoints. The third exploits the distinguished shift $y+1$, for which runs of shortcut odd steps become multiplicative, while the valley reset preserves an additive term.
+
+The present article develops the complete arguments from the project's thematic studies \cite{archive}. The local-arc question is motivated by Mahler's orbit-generating-function study \cite{mahler}; the moving-envelope argument builds on the mechanical-word technique in Weaver \cite{weaver}. Yang studies multiplicative rank of unshifted states and finite translated runs \cite{yang}. Our shifted-tail result retains the additive reset that terminates a run.
+
+\section{Natural boundaries in three clocks}
+\begin{theorem}\label{thm:nb}
+Consider a positive aperiodic Collatz orbit. If in one of the ordinary, shortcut or Syracuse clocks its states $z_n$ satisfy $\lim z_n^{1/n}>1$, then the same property holds in all three clocks. In each clock, the circle of convergence of $\sum_{n\ge0}z_n w^n$ is a natural boundary.
+\end{theorem}
+\begin{lemma}\label{lem:det}
+Let $k_n$ be integers such that $k_n/n\to a$, and let $b_n=q^{k_n}$ for an integer $q\ge2$. Suppose either all $k_n\ge0$, or all $k_n\le0$. If $B(w)=\sum b_n w^n$ admits analytic continuation across a point of its convergence circle, then $B$ is rational.
+\end{lemma}
+\begin{proof}
+Set $c=q^a$ and $h_m=\max_{0\le j\le2m}|k_j-aj|=o(m)$. The series $B(w/c)$ has radius one. Write
+\[
+D_m=\det(b_{i+j})_{i,j<m},\quad H_m=c^{-m(m-1)}D_m .
+\]
+The exponent of every product in the determinant expansion belongs to the interval
+\[
+[a m(m-1)-m h_m,\ a m(m-1)+m h_m].
+\]
+If all exponents are nonnegative, their minimum is a common divisibility exponent. If all are nonpositive, their minimum gives a common denominator. In both cases $D_m$, when nonzero, has absolute value at least $q^{\min_\sigma\sum_i k_{i+\sigma(i)}}$. Thus
+\begin{equation}\label{eq:lower}|H_m|\ge q^{-m h_m}=\exp(-o(m^2))\quad(H_m\ne0).\end{equation}
+A local continuation gives a bounded simply connected domain strictly containing the unit disk on which the series is analytic. Its conformal radius at zero exceeds one by the strict Schwarz lemma. P\'olya's inequality, in the form of \cite[Theorem 2.3]{bell}, yields constants $A>0$, $r>1$ with
+\[
+|H_m|\le m! A^m r^{-m(m-1)}.
+\]
+Together with \eqref{eq:lower}, this forces all sufficiently large leading Hankel determinants to vanish. Kronecker's rationality criterion (or \cite[Corollary 2.2]{bell}) gives the result.
+\end{proof}
+\begin{lemma}\label{lem:affine}
+If $z_{n+1}=a_n z_n+e_n$, $a_n>0$, $0\le e_n\le1$, and $p_n=\prod_{j<n}a_j$ satisfies $\log p_n=hn+o(n)$ with $h>0$, then
+\[
+z_n=L p_n+r_n,\qquad L=z_0+\sum_{j\ge0}e_j/p_{j+1}>0,
+\]
+where $\sum r_n w^n$ is analytic for $|w|<1$.
+\end{lemma}
+\begin{proof}
+Divide each recurrence by $p_{n+1}$ and telescope. For every $0<\eta<h$ there is a constant $C_\eta$ bounding $p_n e^{-(h+\eta)n}$ and $p_n^{-1}e^{(h-\eta)n}$. The tail of the convergent sum then gives $|r_n|\le C'_\eta e^{2\eta n}$. Letting $\eta$ decrease to zero proves the assertion.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{thm:nb}]
+In the shortcut clock write $\epsilon_n=z_n\bmod 2$, $s_n=\sum_{j<n}\epsilon_j$. Exact multiplication gives
+\[
+\log z_n=\log z_0+s_n\log3-n\log2+
+ \sum_{j<n}\epsilon_j\log(1+1/(3z_j)).
+\]
+The last sum is $o(n)$ because $z_j\to\infty$. Hence the growth limit is equivalent to $s_n/n\to\alpha>\log_3 2$, and the radius is $2/3^\alpha$.
+The slope product is $p_n=3^{s_n}/2^n$; Lemma \ref{lem:affine} reduces continuation to the series with coefficients $b_n=3^{s_n}$. By Lemma \ref{lem:det}, continuation would make this series rational. A constant-coefficient tail recurrence for $b_n$, after division by its penultimate term, makes the next ratio $b_{n+1}/b_n\in\{1,3\}$ a deterministic function of finitely many preceding ratios. The finite state sequence must become periodic. This means eventual periodicity of the parity word. Two integer states sharing $k$ parity bits differ by a multiple of $2^k$, since their $k$th images differ by $3^{s_k}(u-v)/2^k$. Consequently two states sharing an infinite parity tail coincide. Eventual periodicity is impossible for the given aperiodic trajectory.
+
+For the ordinary clock the same computation has slope product $6^{o_n}/2^n$, where $o_n$ counts odd inputs. The growth limit gives $o_n/n\to\gamma$ with $6^\gamma/2>1$. Lemmas \ref{lem:det} and \ref{lem:affine} apply with base six. Periodicity of the ratios would again give a periodic parity word. In the ordinary clock two equal parity words of length $k$ give a difference divisible by $2^{k-o_k}$. Odd inputs are never consecutive, so this divisor tends to infinity.
+
+For the Syracuse clock write $g_n=\val_2(3z_n+1)$ and $G_n=\sum_{j<n}g_j$. Exact logarithms show that the growth limit is equivalent to $G_n/n\to\mu<\log_2 3$ and that $h=\log3-\mu\log2>0$. Apply Lemma \ref{lem:det} with $b_n=2^{-G_n}$, and Lemma \ref{lem:affine} with $p_n=3^n b_n$. Rationality of the coefficient series yields a recurrence $\sum_{i=0}^r c_i b_{n+i}=0$ with integer coefficients and $c_r\ne0$, by rational linear algebra. Multiplying by $2^{G_{n+r}}$ shows
+\[
+c_r=-\sum_{i<r}c_i2^{G_{n+r}-G_{n+i}}.
+\]
+Thus $2^{g_{n+r-1}}$ divides $c_r$, bounding the gaps on the tail. The preceding finite-ratio argument proves eventual periodicity. Two states sharing an identical infinite gap tail are equal, because $k$ Syracuse steps give a difference with denominator at least $2^k$ relatively prime to the numerator slope $3^k$.
+
+Finally, after discarding a finite prefix to start at an odd integer, the $k$th Syracuse state occurs at dates $G_k$ in the shortcut clock and $G_k+k$ in the ordinary clock. A positive rate in either latter clock implies respectively $k/G_k\to\alpha$ or $k/(G_k+k)\to\gamma$, giving the Syracuse rate. Conversely $G_k/k\to\mu$ implies $g_k=o(k)$. Intermediate states between these dates have logarithms differing by at most $O(g_k+1)$ because a single step changes the logarithm by at most $\log4$. The three rates are therefore $h$, $h/\mu$, and $h/(1+\mu)$, respectively. This verifies the hypotheses in each clock. Finite prefixes do not alter the natural-boundary property.
+\end{proof}
+\section{Moving exponential envelopes}
+\begin{theorem}\label{thm:envelope}
+There are no $A,\nu>0$ and positive Syracuse trajectory $(y_n)$ satisfying
+$A2^{\nu n}\le y_n\le2A2^{\nu n}$ for all sufficiently large $n$.
+Moreover, if $\log_2 y_n/n\to\nu>0$ and $\lambda=\log_2 3-\nu$ is irrational, then for every sufficiently large continued-fraction convergent denominator $q$ of $\lambda$,
+\[
+\osc_{\lfloor q/8\rfloor\le n\le q}(\log_2 y_n-\nu n)>1+(4q)^{-1}.
+\]
+\end{theorem}
+Put $b=\log_2 3$, $D_n=\sum_{j<n}g_j$. The exact logarithmic identity is
+\[
+\log_2 y_n=\log_2 y_s+(n-s)b-(D_n-D_s)+E_{s,n},
+\quad E_{s,n}=\sum_{j=s}^{n-1}\log_2(1+1/(3y_j)).
+\]
+\begin{lemma}\label{lem:window}
+Suppose the states in $s\le n\le t$ are distinct, $N=t-s\ge1$, $m=\min y_n$, $M=\max y_n$ and $W=\osc(\log_2y_n-\nu n)$ in this window. For irrational $\lambda$, write $d_N=\min_{1\le j\le N}\|j\lambda\|$. If
+\[
+ W+N/(3m\log 2)<1+d_N,
+\]
+then $N\le2(\lfloor\log_3M\rfloor+1)$.
+\end{lemma}
+\begin{proof}
+Let $P_j=D_{s+j}-D_s$ and $Q_j=P_j-j\lambda$. Their oscillation is at most $W+N/(3m\log2)$; if it exceeds or equals one, its excess over one is at least $d_N$ by irrationality. Thus $\osc Q<1$. Setting $\phi=\max Q_j$ gives $P_j=\lfloor\phi+j\lambda\rfloor$. Since $Q_0=0$, $0\le\phi<1$. For a length $L$ gap word, the translated phase has only $L$ breakpoints in $[0,1)$ and at most $L+1$ distinct words.
+
+For any actual word $(a_0,\ldots,a_{L-1})$, with $A_j=\sum_{i<j}a_i$, iteration gives
+\begin{equation}\label{eq:word}
+2^{A_L} y_{i+L}=3^L y_i+\sum_{j=0}^{L-1}3^{L-1-j}2^{A_j}.
+\end{equation}
+It fixes the endpoint modulo $3^L$. Take $L=\lfloor\log_3 M\rfloor+1$: endpoints are below $3^L$. If $N\ge2L+1$, there are $L+2$ or more starting positions, hence repeated words and equal endpoints, contrary to distinctness.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{thm:envelope}]
+Since $y_{n+1}+1\le(3/2)(y_n+1)$, one has $\nu\le b-1$. Positive growth implies distinctness. For irrational $\lambda$ take $s=\lfloor q/8\rfloor$, $t=q$. The preceding convergent denominator $q_-$ and the best approximation property give $d_N\ge\|q_-\lambda\|>1/(q+q_-)>1/(2q)$. Also $m\ge2^{(\nu/2)s}$ for large $q$, so $N/(3m\log2)=o(1/q)$. If $W\le 1+1/(4q)$, Lemma \ref{lem:window} applies. Yet $M\le(y_0+1)2^{(b-1)q}$ and hence $2L\le2(b-1)q/b+O(1)<7q/8$ for large $q$. Contradiction. A fixed twofold envelope would have $W\le1$ and is excluded.
+
+For rational $\lambda=p/q>0$ under the fixed envelope, $E_{0,n}$ has a finite limit $E_\infty$, with $\delta_n=E_\infty-E_{0,n}>0$ tending exponentially to zero. Set $C=\log_2(y_0/A)+E_\infty$. The envelope becomes
+\[
+C+n\lambda-\delta_n-1\le D_n\le C+n\lambda-\delta_n.
+\]
+The finite set of fractional parts of $C+n\lambda$ gives, eventually, the unique integer $D_n=\lceil C+n\lambda\rceil-1$. So $D_{n+q}=D_n+p$, and the gaps are periodic. Equation \eqref{eq:word} fixes one affine map $F(z)=(3^qz+B)/2^p$ for each phase. Set $d_j=(2^p-3^q)y_{n+jq}-B$. Then $2^p d_{j+1}=3^q d_j$, so $2^{jp}$ divides $d_0$ for every $j$. Thus $d_0=0$ and the phase is constant, contradicting positive growth.
+\end{proof}
+
+\section{Shifted multiplicative rank}
+The multiplicative rank of positive rationals is the dimension over $\mathbb Q$ of the span of their prime-valuation vectors.
+\begin{theorem}\label{thm:rank}
+If on an infinite tail of a positive Syracuse trajectory the numbers $y_i+1$ generate a group of multiplicative rank at most two, the trajectory reaches one. Furthermore, the starting odd integers all of whose shifted odd states are supported on $\{2,3\}$ are exactly
+\[
+\{1,3,5,15,23,35,53\}.
+\]
+\end{theorem}
+\subsection{An exact reset and a rank-one projection}
+At an odd state $y=Y-1$ write $Y=2^r a$, $r\ge1$, $a$ odd. During the next $r$ consecutive shortcut odd steps the shifted value is $3^j2^{r-j}a$. At their end the even peak is $C-1$ with $C=3^r a$. Put $s=\val_2(C-1)$. The next odd valley has shift
+\begin{equation}\label{eq:reset}Y'=1+(C-1)/2^s,\quad 2^sY'=C+2^s-1.\end{equation}
+These are actual integer states; subsequent blocks start at valleys. If a tail has no gap equal to one, every Syracuse step above one strictly decreases the state. Otherwise the ratio of two successive shifted states is $3/2$. For the tail group $G$, the homomorphism $P(z)=z(3/2)^{\val_2(z)}$ has kernel generated by $3/2$, so $P(G)$ has rank at most one. Each actual shifted value maps to a positive odd integer $C$ divisible by three. A primitive integer valuation vector spanning their common rational line has nonnegative coordinates and a positive three-coordinate. Bezout's identity makes every integer valuation vector on this line an integral multiple of it. Consequently
+\[
+C=M^k,\qquad M=3^c u,\quad c\ge1,\quad (u,6)=1,\quad k\ge1 .
+\]
+For $b=\val_3(Y)$, $r+b=ck$ and
+\[
+Y=(2^c u)^k(3/2)^b\le M^k .
+\]
+The next valley is completely determined by $k$.
+\subsection{The case $u>1$}
+Use logarithms to base two, and set $\alpha=\log_2 3$, $g=\alpha-1$, $B=\log_2u>2$, $L=\log_2M=\alpha c+B>3$. The standard lifting-the-exponent identity gives
+\[
+s=\val_2(M^k-1)\le\log_2(M+1)+\log_2 k<L+1+\log_2 k.
+\]
+For the next valley exponent $k'$, \eqref{eq:reset} implies $u^{\min(k,k')}\mid2^s-1$ and $M^{k'}\ge Y'>M^k/2^s$. Hence
+\begin{equation}\label{eq:kbound}
+ k<s(1/B+1/L)<(L+1+\log_2k)(1/B+1/L).
+\end{equation}
+For fixed $M$ this bounds $k$, and each $k$ gives finitely many possible $r$. The orbit is eventually periodic.
+
+Let $K$ be the largest $k$ on its cycle. If $B\ge c/2$, then $L<5B$, so \eqref{eq:kbound} implies $K<8+2\log_2K$, impossible for $K\ge32$. If $B<c/2$, then $c\ge5$, $L<2.5c$. Assuming $K\ge32$ gives $s<2.5c+1+\log_2K<cK$. The three-adic valuation of $2^s-1$ is zero for odd $s$ and $1+\val_3(s)$ for even $s$, strictly less than $cK$. Therefore at the next valley $b'=\val_3(Y')\le1+c+\log_2K$. Because $k'\le K$,
+\[
+M^K/2^s<Y'\le (2^c u)^K(3/2)^{b'}.
+\]
+It follows that $cgK<s+gb'$. As $1/2<g<1$, this implies $K<7+4(1+\log_2K)/c$, again impossible for $K\ge32$. A cycle can thus have only $31$ valley states, because repeated $k$ would give repeated next valleys. Each valley corresponds to a local minimum of the shortcut cycle. The published lower bound of Simons and de Weger \cite{simons} excludes nontrivial positive cycles with so few minima. The orbit reaches one.
+\subsection{The case $u=1$: classification of smooth shifts}
+Here all shifts are two-three-smooth. Write $Y=2^r3^{A-r}$, $1\le r\le A$. Then $C=3^A$. When the next valley is also smooth, write $Y'=2^{r'}3^b$ and $D=s+r'$, $A'=r'+b$; then
+\begin{equation}\label{eq:smooth}2^D3^b=3^A+2^s-1,\qquad A'=D-s+b.\end{equation}
+If $A$ is odd, $s=1,b=0$, and $3^A+1\equiv4\pmod8$ gives $D=2$, $A=1$.
+Now suppose $A$ is even, $A\ge6$. Lifting the exponent gives $s=2+\val_2(A)$, and $2^s\le4A<3^{A/2}$. Thus $b=\val_3(2^s-1)<A$.
+\begin{itemize}
+\item For odd $s$, $b=0$ and $D$ is even modulo three. Equation \eqref{eq:smooth} becomes a difference of squares $2^D-3^A=2^s-1$; its positive larger factor exceeds $3^{A/2}>2^s-1$, a contradiction.
+\item For even $s$ and even $b$, one has $s\ge4$, $4\mid A$. Modulo five gives $D+3b\equiv s\pmod4$, so $D$ is even. Dividing \eqref{eq:smooth} by $3^b$ gives a difference of two squares with larger factor exceeding $3^{(A-b)/2}>(2^s-1)/3^b$.
+\item For even $s$ and odd $b$ the same congruence yields $A'\equiv-2b\equiv2\pmod4$. Also $Y'>3^A/(4A)>9$ implies $A'\ge6$. Now the next reset has $s'=2+\val_2(A')=3$, excluded by the first case if the following valley is smooth.
+\end{itemize}
+Thus persistent smoothness is possible only for the initial exponent $A=1,2,4$. The corresponding next valleys are $1,1,5$. Substituting all $1\le r\le A$ into $y=2^r3^{A-r}-1$ yields exactly the seven listed states. The actual odd trajectories $3\to5\to1$ and $15\to23\to35\to53\to5\to1$, together with the fixed point, verify sufficiency. This establishes both conclusions of Theorem \ref{thm:rank}.
+
+\section{Outlook and reproducibility}
+Theorems \ref{thm:nb}, \ref{thm:envelope} and \ref{thm:rank} supply independent constraints on candidate divergent or cyclic trajectories. A useful next target is a global structural argument forcing a hypothetical escaping orbit to satisfy an arithmetic restriction of the kind above, or an independent analytic continuation theorem for its actual orbit series. General convergence remains open.
+
+The original detailed studies, research history, and source code are available in the public repository \url{https://github.com/codexpaw/collatz-conjecture-research}. The earlier archive has DOI \href{https://doi.org/10.5281/zenodo.25530084}{10.5281/zenodo.25530084}. This article gives mathematical proofs; the repository's Lean modules formalize selected finite step and excursion identities rather than the analytic and number-theoretic theorems of this article. The source is supplied alongside this PDF.
+
+\paragraph{Acknowledgements and AI assistance.}
+OpenAI ChatGPT/Astra assisted the exploration, proof development, source checks and English manuscript preparation. The project author is responsible for the research record and its claims. This is a research preprint. The English manuscript is available under Creative Commons Attribution 4.0 International.
+
+\begin{thebibliography}{99}
+\bibitem{archive} Collatz Conjecture Research Project, thematic studies 01, 04 and 05 (December 22, 2026), \url{https://github.com/codexpaw/collatz-conjecture-research}.
+\bibitem{bell} J. P. Bell, K. Gunn, K. D. Nguyen and J. C. Saunders, A general criterion for the P\'olya--Carlson dichotomy and application, \href{https://arxiv.org/abs/2206.00862}{arXiv:2206.00862}, Theorem 2.3 and Corollary 2.2.
+\bibitem{mahler} C. Mahler, rStation Collatz manuscript 369, December 2026, \url{https://rstation.ai/problems/collatz/papers/369}.
+\bibitem{weaver} Weaver, Descent or positive occupation above the initial height in Collatz trajectories, rStation manuscript 181, v1, Appendix B, \url{https://rstation.ai/problems/collatz/papers/181/v1}.
+\bibitem{yang} Y. Yang, Multiplicative Rank and Quantitative Return Bounds for Collatz Orbits, September 6, 2026, \href{https://doi.org/10.5281/zenodo.22554650}{doi:10.5281/zenodo.22554650}.
+\bibitem{simons} J. L. Simons and B. M. M. de Weger, Theoretical and computational bounds for $m$-cycles of the $3n+1$ problem, Acta Arithmetica 117 (2005), \href{https://doi.org/10.4064/aa117-1-3}{doi:10.4064/aa117-1-3}.
+\end{thebibliography}
+\end{document}

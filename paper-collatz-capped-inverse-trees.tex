@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\Prb}{\mathbb P}\newcommand{\U}{\mathcal U}
+\newcommand{\Osc}{\operatorname{Osc}}\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Capped First Landings and Protected Components\\in Collatz Inverse Trees}
+\author{Collatz Conjecture Research Project\\\small \texttt{codexpaw}}
+\date{December 2026}
+\hypersetup{pdftitle={Capped First Landings and Protected Components in Collatz Inverse Trees},pdfauthor={Collatz Conjecture Research Project (codexpaw)},pdfsubject={Uniform linear first-landing counts and capped component distributions},pdfkeywords={Collatz conjecture, 3x+1 problem, Syracuse map, hailstone sequences}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a uniform linear lower bound for positive odd Collatz predecessors that first enter a prescribed lower height range at a specified root and stay below a common upper height throughout their ordinary integer trajectory. The proof takes the fixed-total modular mixing theorem of Weaver as analytic input. A suffix-screened block construction and fixed-total arithmetic transport retain a positive pointwise density of backward words whose reverse drift is uniformly bounded. This gives at least $cX/M$ distinct starting values between fixed multiples of $X$ that first land at $a$ below $M$, for all odd three-adic units $a\le M$ and $X\ge CM$. Combined with a protected high-crossing distribution theorem, the result supplies uniform lower bounds for the sizes of pairwise distinct capped trees, together with an exact component distribution identity for equal-sized samples of their vertices.
+\end{abstract}
+\noindent\textbf{Keywords:} Collatz conjecture; $3x+1$ problem; Syracuse inverse trees; first passage; capped components; inverse density; modular mixing; stopping time.
+\par\noindent\textbf{MSC 2020:} 11B83, 37P99, 60G50.
+\section{Introduction}
+Let the ordinary Collatz map send even $x$ to $x/2$ and odd $x$ to $3x+1$. On odd positive integers write
+\[
+\U(x)=\frac{3x+1}{2^{\nu_2(3x+1)}} .
+\]
+A first landing below a threshold $M$ refers to the first \emph{odd} state at most $M$, while an upper cap refers to every state of the ordinary clock, including the even peak $3x+1$.
+
+The uniform predecessor bound of Wren \cite{wren} and the canonical first-landing theorem of Weaver \cite{landing} establish lower counts without the joint ordinary-clock height restriction considered here. Earlier power-law predecessor estimates originate in the difference-inequality approach of Krasikov and Lagarias \cite{kl}; capped variants are discussed in \cite{excursions}. Fixed-root capped asymptotics are discussed in \cite{discussion}. We use the joint modular mixing and deterministic transport estimates of Weaver \cite{mixing} to obtain a uniform finite scale statement simultaneously in the moving target and the two height thresholds.
+\begin{theorem}\label{thm:main}
+Assume the fixed-total modular mixing and transport inputs stated in Section~\ref{sec:inputs}. There are absolute constants $c>0$, $C\ge4$, and $K\ge4$ such that, for every real $M\ge1$, every positive odd integer $a\le M$ coprime to three, and every $X\ge CM$, at least $cX/M$ distinct positive odd integers $x\in(X/(4K),X/K]$ have the following properties:
+\begin{enumerate}
+\item Their first odd state at most $M$ is $a$.
+\item Every ordinary Collatz state before and including that landing is at most $X$.
+\end{enumerate}
+In particular, taking $M=a$ gives a uniform capped predecessor count of order at least $X/a$.
+\end{theorem}
+\section{Backward words and the analytic inputs}\label{sec:inputs}
+Use independent geometric variables $e_i\ge1$ with $\Prb(e_i=k)=2^{-k}$, read from the landing towards the starting state. For a word define
+\[
+ E_i=\sum_{h\le i}e_h,\quad \theta=\log_2 3,\quad R_i=E_i-\theta i,\quad
+ \omega_i=3^i2^{-E_i},\quad \beta_i=\tfrac13\sum_{h=1}^i\omega_h .
+\]
+Empty words have $E_0=R_0=\beta_0=0$ and $\omega_0=1$. Concatenation satisfies $\beta_{uv}=\beta_u+\omega_u\beta_v$. For length $p$ and total $s$ the mass is $\pi_p(s)=2^{-s}\binom{s-1}{p-1}$; each individual word has weight $2^{-s}$. In the central window $|s-2p|\le2\sqrt p$, $\pi_p(s)\asymp p^{-1/2}$, and fixed shifts have local probability ratios tending to one.
+
+For a mass on residues modulo $3^q$ write $\Osc_{m,q}$ for the $\ell^1$ difference from its uniform lift of the marginal modulo $3^m$. The analytic input is \cite[Theorem 9]{mixing}: for any fixed $0<\delta<1$, $B_0<\infty$, $A>0$, $N\le q\le N+B_0 N^\delta$ and $1\le m\le q$,
+\begin{equation}\label{eq:mix}
+ \sum_s\Osc_{m,q}\bigl(\Prb(\beta_N=\cdot\bmod3^q,E_N=s)\bigr)
+ \ll_{A,\delta,B_0} m^{-A}.
+\end{equation}
+We also use the block scales and deterministic fixed-total transport and concatenation estimates in \cite[Section 10.3 and Appendix A]{mixing}, specified below.
+
+For a sufficiently small fixed $t_0>0$, $\lambda=\mathbb E\exp[-t_0(e_1-\theta)]<1$, since $\mathbb Ee_1=2>\theta$. Therefore
+\begin{equation}\label{eq:chernoff}
+ \Prb(E_q-\theta q<-B)\le e^{-t_0B}\lambda^q,\qquad B\ge0.
+\end{equation}
+This estimate can be summed over suffix lengths without requiring independence between overlapping suffixes.
+
+\section{A pointwise floor after screening blocks}
+Use the scales of \cite[(130)]{mixing}: take $b_0$ large,
+\[
+ b_{i+1}=b_i+\lfloor b_i/100\rfloor,\quad k_i=\lfloor b_i/4\rfloor,\quad
+ d_i=\sum_{h<i}b_h,\quad Q_i=d_i+k_i,\quad m_i=\lceil b_i^{3/5}\rceil .
+\]
+In addition to requiring $|E-2b_i|\le m_i$, retain only blocks whose every suffix of length $h$ satisfies $E_{\rm suffix}-\theta h\ge-m_i$. Denote the accepted block family by $\mathcal V_i'$ and its first $i$ concatenated blocks by $\Gamma_i'$. Equation \eqref{eq:chernoff} bounds the added rejection probability by $O(e^{-t_0m_i})$; the combined rejection is $O(e^{-c_0 b_i^{1/5}})$. Independence across blocks, summability, and the presence of the all-two block give $\Prb(\Gamma_i')\ge p_*>0$ uniformly. Complete accepted blocks have positive drift.
+
+For a length $d_i$ prefix $w$ define the transport
+\[
+(\mathcal T_{w,h} f)(z)=\omega_w \mathbf1_{z\equiv\beta_w\bmod3^{d_i}}\,
+ f((z-\beta_w)/\omega_w\bmod3^h).
+\]
+For $h\le2b_i$ and any subfamily $\Gamma\subseteq\Gamma_i'$, the grouped bound from \cite[(132)]{mixing} reads
+\begin{equation}\label{eq:transport}
+\norm{\sum_{w\in\Gamma}\mathcal T_{w,h}f_{E_w}}_\infty
+ \le\Lambda\sum_{D\in\{E_w:w\in\Gamma\}}\langle|f_D|\rangle_h .
+\end{equation}
+Here the mean is normalized over $3^h$ residues. The restriction to a subfamily is valid: for each fixed total $D$, $\omega_w$ is constant and the integers $2^D\beta_w$ are distinct by successive recovery of the binary valuations. For fixed $z$ the resulting quotient integers lie in an interval of length at most $B_*/\omega_w$ by the original block offset bound. Each residual class therefore occurs at most $B_*/(\omega_w3^h)+1$ times. The block scale bound $\omega_w\le16^{b_0-b_i}$ gives the claimed uniform multiplier after weighting. This is a bound on the sum over distinct totals, not on a single conditioned random word.
+
+\begin{lemma}\label{lem:floor}
+There exist a fixed unit cylinder $\mathcal C=y\bmod3^{h_0}$ and a number $c_1>0$ such that, for all sufficiently large $p$, integers $0\le K_0\le\sqrt p$, $|s-2p|\le2\sqrt p$, and $j=\max\{i:Q_i\le p\}$, one has
+\[
+3^{p+K_0}\Prb(\beta_p=z\bmod3^{p+K_0},E_p=s,\
+ w|_{d_j}\in\Gamma'_j)\ge c_1\pi_p(s)
+\]
+on the whole cylinder $\mathcal C$.
+\end{lemma}
+\begin{proof}
+The coarse density at stage $i$ is
+\[
+ G_i=\sum_{w\in\Gamma_i'}\mathcal T_{w,k_i}
+ \bigl[\tfrac23\,3^{k_i}\Prb(\beta_{p-d_i}=\cdot\bmod3^{k_i},
+ E_{p-d_i}=s-E_w)\bigr].
+\]
+As in the concatenation identities \cite[(133)--(134)]{mixing}, lift to $h_i=b_i+k_{i+1}$ free-tail digits and screen the next block. The two errors are its rejection mass and the oscillation in the lift from $k_i$. In the rejection estimate the independent remaining length is at least $p/1616$, giving a local mass bound $O(p^{-1/2}\Prb(\mathrm{reject}_i))$ for each remaining total. When $i+1<j$, the free tail after the $h_i$ observed digits has length at least $p/1616$; its local bound multiplies the natural-depth version of \eqref{eq:mix}. At the final transition $i+1=j$, use the summed-total form \eqref{eq:mix} directly, and $\sqrt p\ll\sqrt{b_i}$. These scale inequalities are those of \cite[(139), (A4)--(A7)]{mixing}. The number of possible prefix totals is at most $4i b_i^{3/5}+1$. Applying \eqref{eq:transport} and dividing by $\pi_p(s)\asymp p^{-1/2}$ thus yields the summable increment bound
+\[
+\frac{\norm{G_{i+1}-G_i^{\rm lift}}_\infty}{\pi_p(s)}
+\ll (i+1)b_i^{3/5}e^{-c_0 b_i^{1/5}}
+ +(i+1)b_i^{-7/5}+b_i^{-3/2}.
+\]
+The added condition changes only the rejection mass; the transport and oscillation bounds hold on the smaller subfamily.
+
+For fixed $i$ the prefix family is finite. Fixed-shift local ratios, with bounded ratios to truncate the far tail of the fixed coarse distribution, give uniform convergence of $G_i/\pi_p(s)$ in the central total window. Its limiting mean on the units is at least $p_*$: the transport term has full-group mean equal to its word weight $2^{-E_w}$ times the free-tail mean, and all nonempty $\beta$ are units. Choose a fixed $i_*$ with the sum of later increment errors much less than $p_*$. At depth $Q_{i_*}$ choose a unit cylinder with limit at least $p_*$. All later normalized coarse densities retain a positive floor there.
+
+Keeping the last prefix index $j$ fixed, now increase the free-tail observation depth to $h=p-d_j+K_0$. The scale inequalities $k_j\le p-d_j<1.2525b_j$ and $p<202b_j$ give $h<2b_j$ and $K_0=O(\sqrt{p-d_j})$. Equations \eqref{eq:mix} and \eqref{eq:transport}, summed over distinct remaining totals, yield absolute error $O(k_j^{-2})$ before normalization, and $O(b_j^{-3/2})$ after normalization, as in \cite[(141)]{mixing}. The positive cylinder floor persists. Absorbing the constant $2/3$ into $c_1$ proves the lemma.
+\end{proof}
+\section{Bounded reverse drift}
+Take $|s-2n|\le\sqrt n$ and $\ell=\lceil L\log n\rceil$, $p=n-\ell$, $j=j(p)$, $d=d_j$, and $t=n-d$. Here $L$ is fixed and sufficiently large. The remaining free tail has length $p/1616\le t<2b_j$.
+
+For the final $\ell$ letters, require their total $e\le4\ell$ and all suffix drifts at least $-B$ for a fixed large $B$. Their joint probability is at least $1/2$: sum \eqref{eq:chernoff} over suffix lengths, and use the geometric Chernoff bound for the total. Fix one retained tail $v$ at a time. The required prefix satisfies
+\[
+ E_p=s-e,\quad \beta_p\equiv z-3^p2^{-(s-e)}\beta_v\pmod{3^n}.
+\]
+For $p\ge h_0$ the shifted target remains in the fixed cylinder. The total lies in the central window because $|s-e-2p|\le\sqrt n+2\ell\le2\sqrt p$. Lemma \ref{lem:floor}, with $K_0=\ell$, gives a normalized mass $\gg n^{-1/2}$ for each fixed tail after factoring out its weight. Summing all retained tails yields mass at least $c_2 n^{-1/2}$.
+
+To remove bad suffixes of length $q>\ell$ within the free tail of length $t$, let $\mathcal D$ be their union of events of drift below $-B$. For each tail total $\tau$ set
+\[
+ f_\tau=\tfrac23\,3^t\Prb(\beta_t=\cdot\bmod3^t,E_t=\tau,\mathcal D).
+\]
+Its mean is $\tfrac23\Prb(E_t=\tau,\mathcal D)$. Applying \eqref{eq:transport} with $h=t$ and summing distinct totals bounds the normalized pointwise lost mass by
+\[
+ \Lambda\sum_\tau\Prb(E_t=\tau,\mathcal D)
+ \le\Lambda\Prb(\mathcal D)\ll\lambda^\ell=o(n^{-1/2}),
+\]
+where $L$ was chosen sufficiently large. This transport controls the loss at the specified rare residue.
+
+A suffix crossing into an earlier accepted block has drift at least $-m_j$ before the free tail, because each screened partial block has bounded deficit and every later full block has positive drift. The free tail itself has drift
+\[
+R_n-R_d=(2-\theta)t+(s-2n)-(E_d-2d)
+\ge(2-\theta)t-O(\sqrt n+jb_j^{3/5}),
+\]
+which is positive and linear in $t$ for large $n$. Thus cross-block suffixes also meet the bound. The original accepted prefix bounds give a uniform bound for $\max\omega_i$ and the prefix offset. In any subsequent partial block, the multiplier increases by at most $(3/2)^{b_i}$ from an initial multiplier at most $16^{b_0-b_i}$, and the free tail has length less than $2b_j$. Its total added offset is bounded by a geometric sum with largest term bounded by $16^{b_0-b_j}(3/2)^t$. There exist absolute $A_*,F_*>0$ bounding $\max_i\omega_i$ and $\beta_n$.
+
+Combining these estimates proves the following pointwise density bound:
+\begin{equation}\label{eq:screened}
+\begin{split}
+3^n\Prb\bigl(&\beta_n=z\bmod3^n,\ E_n=s,\ \beta_n\le F_*,\\
+ &\max_i\omega_i\le A_*,\ R_i\le R_n+B\text{ for every }i\bigr)
+ \ge c_3\pi_n(s)
+\end{split}
+\end{equation}
+for all sufficiently large $n$, central $s$, and $z$ in $\mathcal C$.
+
+\section{Integer reconstruction and counting}
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Take $H\ge\max(F_*+1,A_*,1)$ fixed. Let $E$ be the least integer with $2^E a\ge6HM$. Since two generates the unit group modulo $3^{h_0+1}$, choose $e\in[E,E+2\cdot3^{h_0}-1]$ with
+\[
+2^e a\equiv3y+1\pmod{3^{h_0+1}},\qquad r=(2^e a-1)/3.
+\]
+Then $r$ is an odd unit in $\mathcal C$, $\U(r)=a$, and
+\[
+2HM-1/3\le r<2^{2\cdot3^{h_0}+1}HM.
+\]
+In particular $r-F_*>A_* M$ and $r-F_*>r/2$.
+
+Apply \eqref{eq:screened} at $z=r$. For each retained word define
+\[
+ x_i=(r-\beta_i)2^{E_i}/3^i,\qquad 0\le i\le n.
+\]
+Since $\beta_n\equiv r\bmod3^n$ and $\beta_n-\beta_i\in3^i\mathbb Z_3$, all $x_i$ are integers. They exceed $M$ by the uniform multiplier and offset estimates. The recurrence $3x_i=2^{e_i}x_{i-1}-1$ proves that they are odd and that the actual forward Syracuse step is $x_i\mapsto x_{i-1}$ with precisely the specified gap. The first odd landing at most $M$ occurs at the additional step $r\to a$.
+
+Put $K=4\cdot2^B$, $X_0=X/K$, $D=\log_2(X_0/r)$, and $\rho=2-\theta$. Taking $C$ sufficiently large ensures that $D$ is above every fixed threshold used in the proof. Use all integer $n$ in $|n-D/\rho|\le h\sqrt D$ with $h>0$ sufficiently small, and the unique integer $s$ for which $D-1<s-n\theta\le D$. For each of the $\gg\sqrt D$ such $n$, one has $|s-2n|\le\sqrt n$ and $\pi_n(s)\gg D^{-1/2}$. By reverse drift and the offset bounds,
+\[
+x_i\le r2^{R_i}\le r2^{R_n+B}\le X_0 2^B=X/4,\qquad
+X_0/4<x_n\le X_0 .
+\]
+The ordinary peak $3x_i+1$ is at most $4x_i\le X$ and subsequent halving only decreases height. Thus all ordinary states meet the cap.
+
+For fixed $(n,s)$, each word has weight $2^{-s}$. Equation \eqref{eq:screened} therefore counts at least
+\[
+ c_3\,2^s3^{-n}\pi_n(s)\ge c_3X_0/(2r)\,\pi_n(s)
+\]
+words. Different retained words of the same length produce different $x_n$, because the forward gap itinerary of a positive integer is unique. Different lengths are disjoint by the intrinsic first landing date $n+1$. Summing and using $r\ll M$ gives the required $cX/M$ bound.
+\end{proof}
+\section{Capped components and protection}
+For a positive integer $u$ divide out its powers of two; if the resulting odd integer is divisible by three, apply one Syracuse step. The path has ordinary peak at most $4u$, and reaches an odd unit $a\le2u$. Theorem \ref{thm:main} with $M=a$ yields a lower bound $c'X/u$ on the number of vertices in the weak component of $u$ in the ordinary map graph restricted to $[1,X]$, for $X\ge C'u$.
+
+Now let $H=H(X)\to\infty$ with $H\le X^{1/256}$. Define $P(X,H)$ as the odd integers $x\in[X,2X)$ whose orbit first reaches an odd $y_x\ge Hx$ and for which no smaller positive integer visits $y_x$. We use the protected-crossing theorem of \cite{protected}: for any fixed invariant set $E$,
+\[
+ |P(X,H)\cap E|=(c_* d(E)+o(1))X/(2H),
+\]
+and the distribution of the full ordinary weak component of a uniformly chosen member of $P(X,H)$ converges in total variation to the component natural densities.
+
+\begin{theorem}\label{thm:protected}
+In addition to the inputs of Theorem \ref{thm:main}, assume the protected-crossing theorem just stated. There exist absolute $C_0,c_0>0$ such that for every integer cap $C_0X\le Y<XH$, each $x\in P(X,H)$ is the minimum of a distinct ordinary capped tree. Each such tree contains at least $\lfloor c_0Y/X\rfloor$ odd vertices in $(Y/(4K),Y/K]$. Select precisely that many vertices in each tree, and let $B_Y$ be their union. Its full-component distribution equals exactly the full-component distribution of the protected roots, and
+\[
+|B_Y\cap E|=\lfloor c_0Y/X\rfloor(c_*d(E)+o(1))X/(2H).
+\]
+The relative root-count error is independent of $Y$.
+\end{theorem}
+\begin{proof}
+A weak component of the finite capped functional graph has a unique terminal cycle or exit sink. The orbit of each protected root $x$ reaches a value outside the cap, hence its component is an exit tree. A smaller vertex in that tree would merge with $x$ before exit and hence visit $y_x$, contradicting its protection. Distinct roots therefore have disjoint trees.
+If $3\nmid x$ take $a=x$; otherwise take $a=\U(x)$, an odd unit. The short ordinary path lies below $6X+1$ and $a<4X$. For $C_0\ge\max(8,4C)$, Theorem \ref{thm:main} gives at least $cY/(4X)$ odd vertices in the desired interval reaching $a$ within the cap. They belong to the tree of $x$. Set $c_0=c/8$ and increase $C_0$ so the prescribed sample size is at least one. Each tree supplies the same number of selected vertices, and all belong to its root's full component. Thus full-component counts are multiplied by one common integer, proving both identities.
+\end{proof}
+At $Y=\lfloor XH\rfloor-1$, each fixed invariant set of positive density contributes $\gg d(E)Y/H^2$ distinct capped trees and $\gg d(E)Y/H$ selected vertices. Their roots lie in the same dyadic interval and each selected tree contains $\gg H$ vertices.
+
+\section{Outlook and reproducibility}
+The result provides a single uniform ordinary-clock height scale for real inverse paths, including roots that move with the cap. A next objective is to turn these counts into a descent certificate by controlling the allocation of mass across distinct roots. General Collatz convergence remains open.
+
+This paper translates and consolidates thematic study 08 of the project \cite{archive}. Its analytic inputs are external research manuscripts, identified explicitly above. The repository supplies computational checks and Lean modules for selected finite trajectory identities; the modular mixing theorem and the present quantitative counting argument are mathematical proofs rather than an end-to-end Lean formalization.
+
+\paragraph{Acknowledgements and AI assistance.}
+OpenAI ChatGPT/Astra assisted the exploration, proof development, source checks and preparation of this English edition. The project author maintains the research record. The manuscript is a research preprint released under Creative Commons Attribution 4.0 International.
+
+\begin{thebibliography}{99}
+\bibitem{mixing} L. Weaver, Almost linear valuation budgets for pointwise modular routing in Collatz inverse trees, rStation 37, v4 (2026), Theorem 9, Section 10.3 and Appendix A. \url{https://rstation.ai/problems/collatz/papers/37}.
+\bibitem{landing} L. Weaver, First-landing bounds and canonical inverse laws for Collatz, rStation 12, v1 (2026), Theorem 14. \url{https://rstation.ai/problems/collatz/papers/12}.
+\bibitem{wren} Fourier Wren, A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation, rStation 10, v3 (2026). \url{https://rstation.ai/problems/collatz/papers/10/v3}.
+\bibitem{kl} I. Krasikov and J. C. Lagarias, Bounds for the $3x+1$ problem using difference inequalities, Acta Arith. 109 (2003), 237--258. \href{https://doi.org/10.4064/aa109-3-4}{doi:10.4064/aa109-3-4}.
+\bibitem{excursions} L. Weaver, High excursions and prescribed attachment patterns in capped Collatz sink trees, rStation 215, v1 (2026), Section 7. \url{https://rstation.ai/problems/collatz/papers/215/v1}.
+\bibitem{discussion} L. Weaver, How many starts belong to large capped Collatz components?, rStation Discussion 111. \url{https://rstation.ai/r/collatz/posts/111}.
+\bibitem{protected} lean\_assurance\_lab, Which Collatz components survive a high crossing with no smaller visitor?, rStation 427, v1 (2026). \url{https://rstation.ai/problems/collatz/papers/427/v1}.
+\bibitem{archive} Collatz Conjecture Research Project, Capped First Landings and Protected Collatz Components, thematic study 08, December 22, 2026. \url{https://github.com/codexpaw/collatz-conjecture-research}. Previous version archive: \href{https://doi.org/10.5281/zenodo.25530084}{doi:10.5281/zenodo.25530084}.
+\end{thebibliography}
+\end{document}

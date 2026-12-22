@@ -1,10 +1,20 @@
 # Collatz Conjecture Research | 考拉茨猜想研究
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25530084.svg)](https://doi.org/10.5281/zenodo.25530084)
+[![Previous archive DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25530084.svg)](https://doi.org/10.5281/zenodo.25530084)
 
 Proofs, mathematical methods, and reproducible checks for the **Collatz conjecture** (the **3n + 1 problem**, **Syracuse problem**, or **hailstone problem**). This collection follows actual positive integer trajectories through first landings, bounded components, parity changes, prime valuations, and digit carries.
 
 本仓库研究**考拉茨猜想**（考拉兹猜想、角谷猜想、冰雹序列、3n+1 问题、Syracuse 问题），收录 9 篇专题、7 篇同规格的历史论文（含哈基米两轮）和 4 篇技术附录。每篇给出定义、结果、证明和相近研究。一般猜想仍未解决。
+
+## English research papers | 英文学术论文
+
+| Paper | Full paper | Source |
+|---|---|---|
+| **Arithmetic and Analytic Rigidity of Positive Collatz Orbits** | [PDF](paper-collatz-rigidity.pdf) | [LaTeX](paper-collatz-rigidity.tex) |
+| **Capped First Landings and Protected Components in Collatz Inverse Trees** | [PDF](paper-collatz-capped-inverse-trees.pdf) | [LaTeX](paper-collatz-capped-inverse-trees.tex) |
+| **Power-Law First-Hit Depth on the Closed Support of Collatz Terminal Corrections** | [PDF](paper-collatz-power-depth.pdf) | [LaTeX](paper-collatz-power-depth.tex) |
+
+[English research guide: all 20 manuscripts](RESEARCH_GUIDE.md) · [Releases](https://github.com/codexpaw/collatz-conjecture-research/releases) · [Build all PDFs](build-papers.sh) · [Paper license](LICENSE-PAPERS.md)
 
 ## Start here | 从这些结果读起
 

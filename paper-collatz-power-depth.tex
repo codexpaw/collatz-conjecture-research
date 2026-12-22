@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\title{Power-Law First-Hit Depth on the\\Closed Support of Collatz Terminal Corrections}
+\author{Collatz Conjecture Research Project\\\small\texttt{codexpaw}}
+\date{December 2026}
+\hypersetup{pdftitle={Power-Law First-Hit Depth on the Closed Support of Collatz Terminal Corrections},pdfauthor={Collatz Conjecture Research Project (codexpaw)},pdfsubject={First-hit depth, entropy, terminal correction supports},pdfkeywords={Collatz conjecture, 3x+1 problem, Syracuse map, terminal laws, first passage, entropy}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a power-law lower bound for the depth of actual first-hit inverse encodings of almost every point of the closed support of a fixed odd Collatz target. The proof takes the uniform sparse-orbit estimate and truncated logarithmic telescope of Weaver (rStation 175) as analytic inputs. Its principal new step is a forward compression of entire correction intervals: a genuine early prefix of a first-hitting path maps the interval into one associated with a smaller integer without losing the first-hit property. Combining this compression with tail estimates and suffix minima gives a uniform positive power for the last depth below each height threshold, and a larger power for infinitely many individual states. If the terminal support has positive Lebesgue measure, every sufficiently large scale contains polynomially many integer sources with polynomially late first-hit dates.
+\end{abstract}
+\noindent\textbf{Keywords:} Collatz conjecture; $3x+1$ problem; terminal correction; first hitting time; inverse ray; Lebesgue measure; entropy.
+\par\noindent\textbf{MSC 2020:} 11B83, 37P99, 28A78.
+\section{Setting and statement}
+The shortcut map $T$ sends odd $x$ to $(3x+1)/2$ and even $x$ to $x/2$. Fix an odd positive integer $a$. For each positive integer $x$ whose trajectory visits $a$, let $H_a(x)$ be its first shortcut hitting time and $j_a(x)$ the number of odd inputs before that hit. Define
+\[
+ A_x=3^{j_a(x)}2^{-H_a(x)},\qquad R_x=a-A_xx.
+\]
+The affine iteration formula gives $R_x\ge0$, $A_xx\le a$. Write $J_a(x)$ for the odd-to-odd first-hit depth when $x$ is odd. Let $K_a$ be the real closure of all finite first-hit corrections $R_x$.
+
+An actual infinite first-hit inverse ray consists of odd states $X_0=a,X_1,X_2,\ldots$ with $J_a(X_i)=i$; in particular the states are distinct. Put $A_i=A_{X_i}$, $R_i=R_{X_i}$. Exact iteration gives $R_i-R_{i-1}=A_i/3$ and terminal correction $z=\lim R_i$. For $Q\ge a$ let $N(Q)=\max\{i:X_i\le Q\}$. Denote binary entropy by $h_2(t)=-t\log_2t-(1-t)\log_2(1-t)$ and set
+\[
+ \alpha=1-h_2(\log_3 2)=0.0500444728\ldots,\qquad
+ \Gamma=\frac{\alpha^2}{1-\alpha}=0.0026363857\ldots .
+\]
+
+\begin{theorem}\label{thm:depth}
+Assume the sparse-path and truncated-telescope estimates of Weaver \cite[Sections 3--5]{weaver}, stated precisely in Section~\ref{sec:input}. There is a Lebesgue-null subset of $K_a$ outside which every support point has an infinite first-hit encoding and, for every such encoding,
+\[
+ \liminf_{Q\to\infty}\frac{\log N(Q)}{\log Q}\ge\Gamma,
+ \qquad
+ \limsup_{i\to\infty}\frac{\log i}{\log X_i}\ge\alpha.
+\]
+If $|K_a|>0$, then for every $0<\kappa<\alpha$ and $0<\gamma<\Gamma$, there is $c>0$ such that for each sufficiently large $Y$ at least $cY^\kappa$ distinct positive odd integers $x\le Y$, coprime to three, satisfy
+\[
+ Y^\gamma<J_a(x)<\infty .
+\]
+\end{theorem}
+In particular a uniform bound $J_a(x)=O(x^\xi)$ on the first-hit basin with $\xi<\alpha$ forces the support to have Lebesgue measure zero. The comparison with Weaver's earlier sub-power depth scale motivates the quantitative refinement. The relevant measure here is Lebesgue measure on the closed support, rather than the natural probability measure on typical integer sources.
+
+\section{Analytic inputs}\label{sec:input}
+For every fixed $0<\sigma<\alpha$ the sparse-path estimate of \cite[(B), Section 3]{weaver}, summed over dyadic height intervals, gives uniformly for all finite first-hit prefixes and infinite rays
+\begin{equation}\label{eq:tails}
+ \sum_{i:X_i>U} A_i/3\le C_{a,\sigma}U^{-\sigma},\qquad A_iX_i\ge b_a>0 .
+\end{equation}
+The second inequality follows also by writing $A_iX_i/a=\prod_{h=1}^i(1+1/(3X_h))^{-1}$ and using the same sparse-path bound on the sum of reciprocals. The compactification in \cite[Section 3]{weaver} yields infinite first-hit encodings for support points except a countable set of finite coordinates.
+
+For $Q,L\ge1$ define
+\[
+ \Psi_{Q,L}(z)=\sum_{i\le L}\sup_{\substack{x\le Q,\ J_a(x)=i\\R_x<z}}
+ \log\left(1+\frac{A_x}{3(z-R_x)}\right),
+\]
+with empty suprema equal to zero and $x$ ranging over odd first-hit sources. The truncated logarithmic telescope in \cite[(5), (9)]{weaver} states
+\begin{equation}\label{eq:int}
+ \int_0^a\Psi_{Q,L}(z)\,dz
+ \ll_a \sqrt{\log(2Q)}\,[1+\log(2L)+\log(2\log(2Q))].
+\end{equation}
+For fixed $0<\sigma_0<\alpha$ and $z_0>0$, whenever $z\ge z_0$ has an encoding with $N(Q)\le L$, it also gives
+\begin{equation}\label{eq:early}
+ \Psi_{Q,L}(z)\ge \sigma_0\log Q-O_{a,\sigma_0,z_0}(1).
+\end{equation}
+These estimates are the sole analytic ingredients used below; the power-law refinement is obtained by the real-path compression argument.
+
+\section{Forward compression of correction intervals}
+\begin{lemma}\label{lem:compress}
+For $0<\beta<\alpha$ define $I_x^\beta=[R_x,R_x+A_x x^\beta]$. There exist $B_\beta>0$ and a Borel null set $E_{a,\beta}$ such that for every $z\notin E_{a,\beta}$ some finite $D_{a,\beta}(z)$ satisfies
+\[
+ z\in I_x^\beta,\ H_a(x)<\infty
+ \quad\Longrightarrow\quad
+ H_a(x)\le B_\beta\log x+D_{a,\beta}(z).
+\]
+\end{lemma}
+\begin{proof}
+Write $k_t$ for the number of odd inputs in the first $t$ shortcut steps from $x$, and $g_t=3^{k_t}2^{-t}$. Choose $p\in(1/2,\log_3 2)$ with $\rho=1-h_2(p)>\beta$, and choose $0<\delta<1$ with $p\log_2 3<1-\delta$. In a dyadic interval $[2^m,2^{m+1})$, if $g_t$ never falls strictly below $x^{-\delta}$ during the first $m$ steps, then $k_m\log_2 3>(1-\delta)m-\delta$, so $k_m\ge pm$ for sufficiently large $m$.
+
+All $m$-bit parity words occur exactly once modulo $2^m$. Indeed extending the initial state by $2^m$ retains its first $m$ parity bits and changes the $m$th state by the odd number $3^{k_m}$, flipping the next bit. Induction and the binomial tail estimate therefore bound the number of such sources in the dyadic interval by $2^{(1-\rho)m}$. Every associated correction interval has length at most $a 2^{(\beta-1)m}$. The total length over all dyadic scales is bounded by a convergent series with terms $O_a(2^{-(\rho-\beta)m})$. Let $E_{a,\beta}$ be the limsup of these exceptional intervals.
+
+For a large remaining source, let $t\le m$ be the first time $g_t<x^{-\delta}$, and set $y=T^t(x)$. Only an even step can cause the first crossing, hence
+\[
+x^{-\delta}/2\le g_t<x^{-\delta}.
+\]
+Writing $\epsilon_i$ for the actual parity bits, exact affine iteration yields
+\[
+ y=g_t x+e,\qquad e=g_t\sum_{i<t}\frac{\epsilon_i}{3g_i},\qquad 0\le e\le t/3.
+\]
+Every earlier state exceeds $x^{1-\delta}/2$, which exceeds the fixed target $a$ when $x$ is large. The original first-hit suffix is therefore retained: $H_a(y)=H_a(x)-t$, $A_y=A_x/g_t$ and $R_y=R_x-A_y e$. Also
+\[
+ y^\beta-g_tx^\beta\ge x^\beta g_t^\beta(1-g_t^{1-\beta})
+ \gg_\beta x^{\beta(1-\delta)}\ge e
+\]
+beyond a fixed threshold. This proves the full interval inclusion $I_x^\beta\subseteq I_y^\beta$, while $y\le x^{1-\delta}+t/3\le x^{1-\delta/2}$ and $t\le\log_2 x$.
+
+Given $z\notin E_{a,\beta}$, every sufficiently large first-hit source with $z\in I_x^\beta$ admits this true forward compression. Iterate until a bounded source remains. The accumulated prefix lengths sum to at most $(2/\delta)\log_2 x$ by geometric contraction of the logarithms. The remaining first-hit times have a finite maximum over the bounded set of sources that reach $a$. Taking the supremum of the nonnegative residual times defines a measurable finite $D_{a,\beta}(z)$ off the exceptional set.
+\end{proof}
+
+\section{Power bounds at each height scale}
+\begin{proof}[Proof of the first assertion of Theorem \ref{thm:depth}]
+Fix $0<\beta,\sigma'<\alpha$, $s>(1-\beta)/\sigma'$ and put $L=\lceil(B_\beta+1)\log Q\rceil$. By \eqref{eq:int} and \eqref{eq:early}, the set of $z\in[z_0,a]$ admitting \emph{any} encoding with $N(Q)\le L$ is contained in a measurable set of length
+\[
+ O_{a,\beta,\sigma_0,z_0}\bigl((\log\log Q)/\sqrt{\log Q}\bigr).
+\]
+At $Q_k=\lceil \exp(k^3)\rceil$ this is summable. Borel--Cantelli, followed by the countable choice $z_0\downarrow0$, gives a single null exceptional set outside which every encoding eventually has $N(Q_k)>L$. Remove also the compression exceptional set of Lemma \ref{lem:compress} and the countable finite coordinates.
+
+Fix any surviving point and any encoding, write $n=N(Q)$ for $Q=Q_k$. Eventually $n>B_\beta\log Q+D_{a,\beta}(z)$ and $X_n\le Q$. Since $H_a(X_n)\ge J_a(X_n)=n$, the point lies outside $I_{X_n}^\beta$. As $z>R_n$, \eqref{eq:tails} now yields
+\begin{equation}\label{eq:gap}
+ z-R_n>A_nX_n^\beta\ge b_a Q^{\beta-1}.
+\end{equation}
+For $Y=Q^s$ all states after depth $n$ exceed $Q$. Those exceeding $Y$ contribute total correction $O_{a,\sigma'}(Y^{-\sigma'})=o(Q^{\beta-1})$. Each remaining state contributes at most $a/(3Q)$. Thus at least $c_aQ^\beta$ distinct actual odd states occur in $(Q,Y]$ after $n$, and $N(Y)\ge c_aQ^\beta$. Monotonicity of $N$ and $\log Q_{k+1}/\log Q_k\to1$ extend the lower bound on its logarithmic exponent to all sufficiently large real $Y$. This gives at least $\beta/s$. Take countable parameter sequences $\beta,\sigma'\uparrow\alpha$, $s\downarrow(1-\alpha)/\alpha$ to obtain $\Gamma$ on a common full-measure set and for every encoding.
+\end{proof}
+\begin{proof}[Proof of the every-scale counting assertion]
+If $\ell=|K_a|>0$, choose $z_0>0$ so at least $3\ell/4$ lies above it. Truncate the measurable $D_{a,\beta}$ by a constant to keep measure at least $\ell/2$. At every sufficiently large real $Q$ remove the early-depth exceptional set above; at least $\ell/4$ remains. On this globally bounded subset, the same argument giving \eqref{eq:gap} and the tail count works at every $Q$. Choose parameters with $\beta/s>\gamma$ and put $Q=Y^{1/s}$. For any encoding of a retained point, its last state $x=X_{N(Y)}\le Y$ is a real odd source with $J_a(x)>Y^\gamma$. Since a further inverse step exists, $3\nmid x$. All subsequent states exceed $Y$, so by \eqref{eq:tails}, applied independently with exponent $\kappa$, its terminal correction lies in
+\[
+ [R_x,R_x+C_{a,\kappa}Y^{-\kappa}].
+\]
+Each integer $x$ has a unique forward first-hit path and therefore supplies only one such interval. Covering $\ell/4$ requires at least $cY^\kappa$ distinct sources.
+\end{proof}
+
+\section{Individual states: the stronger exponent}
+\begin{proof}[Proof of the second logarithmic assertion]
+Suppose on the full-measure set just obtained an encoding has $\limsup\log i/\log X_i<\alpha$. Choose $0<\xi<\beta<\alpha$ with $i\le X_i^\xi$ eventually, using a $\beta$ from the countable compression sequence. Take $1<d<1/\xi$. Then $X_i/i^d\to\infty$. For every sufficiently large $j$, choose a true suffix minimizer $n\ge j$ of $X_i/i^d$ on $i\ge j$. Since $A_iX_i$ is nonincreasing,
+\[
+ \frac{z-R_n}{A_n}\le\frac13\sum_{i>n}\frac{X_n}{X_i}
+ \le\frac13\sum_{i>n}(n/i)^d
+ \le\frac{n}{3(d-1)}\le X_n^\beta
+\]
+for sufficiently large $n$. By Lemma \ref{lem:compress}, $n\le B_\beta\log X_n+D_{a,\beta}(z)$. The minimizer property also gives $X_n\le X_j(n/j)^d$. Consequently
+\[
+ n\le B_\beta\log X_j+B_\beta d\log n+D_{a,\beta}(z).
+\]
+Absorb the logarithmic term to conclude $j\le n=O(\log X_j)$. It follows that $N(Q)=O(\log Q)$, contradicting the first assertion. This proves the claimed second exponent and the zero-measure corollary for a uniform lower-power hitting-time bound.
+\end{proof}
+\section{Context and reproducibility}
+The original study \cite{archive} also addresses a distinct natural-probability question: identification of orbit minima through mutually singular clock-phase distributions. The closed-support theorem in this paper applies simultaneously to all first-hit encodings of almost every support coordinate and supplies explicit exponents. A further central question is whether these terminal supports have positive Lebesgue measure. The present refinement uses the analytic inputs of \cite{weaver} and real finite-path arithmetic.
+
+The repository provides \url{verification/terminal_power_depth.py}, testing actual prefix crossing, first-hit preservation, and interval inclusion using exact integer and rational arithmetic. The asymptotic proofs are mathematical; the computational checks verify finite identities. General Collatz convergence remains open.
+
+\paragraph{Acknowledgements and AI assistance.}
+OpenAI ChatGPT/Astra assisted the mathematical exploration, proof development, source review and preparation of this English edition. The project author maintains the research record. This research preprint is released under Creative Commons Attribution 4.0 International.
+
+\begin{thebibliography}{99}
+\bibitem{weaver} L. Weaver, Natural Collatz terminal laws, clock phase, and orbit minima, rStation 175, v1 (2026), Sections 3--5, Theorem 2, equations (B), (5), (9). \url{https://rstation.ai/problems/collatz/papers/175/v1}.
+\bibitem{archive} Collatz Conjecture Research Project, A Single Clock Phase Identifies the Minimum of a Collatz Orbit, thematic study 03, Section 9 (December 22, 2026). \url{https://github.com/codexpaw/collatz-conjecture-research}. Previous archive: \href{https://doi.org/10.5281/zenodo.25530084}{10.5281/zenodo.25530084}.
+\end{thebibliography}
+\end{document}
