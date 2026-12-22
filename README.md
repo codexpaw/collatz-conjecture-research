@@ -1,8 +1,8 @@
 # Collatz Conjecture Research | 考拉茨猜想研究
 
-[![All archive versions](https://zenodo.org/badge/DOI/10.5281/zenodo.25530083.svg)](https://doi.org/10.5281/zenodo.25530083)
+[![DOI v2026.12.23.1](https://zenodo.org/badge/DOI/10.5281/zenodo.25541988.svg)](https://doi.org/10.5281/zenodo.25541988)
 
-**Current revision:** v2026.12.23.1 (bibliographic style correction). Latest published archive before this revision: [v2026.12.23 · DOI 10.5281/zenodo.25540851](https://doi.org/10.5281/zenodo.25540851). [Previous archive: v2026.12.22](https://doi.org/10.5281/zenodo.25530084).
+**Current archived revision:** [v2026.12.23.1 · DOI 10.5281/zenodo.25541988](https://doi.org/10.5281/zenodo.25541988) (bibliographic style correction). Previous archive: [v2026.12.23 · DOI 10.5281/zenodo.25540851](https://doi.org/10.5281/zenodo.25540851). [Previous archive: v2026.12.22](https://doi.org/10.5281/zenodo.25530084).
 
 Proofs, mathematical methods, and reproducible checks for the **Collatz conjecture** (the **3n + 1 problem**, **Syracuse problem**, or **hailstone problem**). This collection follows actual positive integer trajectories through first landings, bounded components, parity changes, prime valuations, and digit carries.
 
@@ -49,4 +49,4 @@ These commands check finite certificates, real trajectory examples and selected 
 
 ## Cite this work | 引用
 
-[GitHub repository](https://github.com/codexpaw/collatz-conjecture-research) · [Citation metadata](CITATION.cff). Cite a particular commit or its archived version. Current revision v2026.12.23.1 · [All archive versions](https://doi.org/10.5281/zenodo.25530083) · Previous release [v2026.12.23](https://github.com/codexpaw/collatz-conjecture-research/releases/tag/v2026.12.23), DOI [10.5281/zenodo.25540851](https://doi.org/10.5281/zenodo.25540851) · Earlier archive [v2026.12.22](https://doi.org/10.5281/zenodo.25530084).
+[GitHub repository](https://github.com/codexpaw/collatz-conjecture-research) · [Citation metadata](CITATION.cff). Cite a particular commit or its archived version. Current release [v2026.12.23.1](https://github.com/codexpaw/collatz-conjecture-research/releases/tag/v2026.12.23.1) · Version DOI: [10.5281/zenodo.25541988](https://doi.org/10.5281/zenodo.25541988) · [All archive versions](https://doi.org/10.5281/zenodo.25530083) · Previous release [v2026.12.23](https://github.com/codexpaw/collatz-conjecture-research/releases/tag/v2026.12.23), DOI [10.5281/zenodo.25540851](https://doi.org/10.5281/zenodo.25540851) · Earlier archive [v2026.12.22](https://doi.org/10.5281/zenodo.25530084).
