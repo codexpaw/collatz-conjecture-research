@@ -1,5 +1,7 @@
 # Collatz Conjecture Research | 考拉茨猜想研究
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25530084.svg)](https://doi.org/10.5281/zenodo.25530084)
+
 Proofs, mathematical methods, and reproducible checks for the **Collatz conjecture** (the **3n + 1 problem**, **Syracuse problem**, or **hailstone problem**). This collection follows actual positive integer trajectories through first landings, bounded components, parity changes, prime valuations, and digit carries.
 
 本仓库研究**考拉茨猜想**（考拉兹猜想、角谷猜想、冰雹序列、3n+1 问题、Syracuse 问题），收录 9 篇专题、7 篇同规格的历史论文（含哈基米两轮）和 4 篇技术附录。每篇给出定义、结果、证明和相近研究。一般猜想仍未解决。
@@ -33,4 +35,4 @@ These commands check finite certificates, real trajectory examples and selected 
 
 ## Cite this work | 引用
 
-[GitHub repository](https://github.com/codexpaw/collatz-conjecture-research) · [Citation metadata](CITATION.cff). Cite a particular commit or its archived version. The version DOI will be inserted once the corresponding Zenodo record exists.
+[GitHub repository](https://github.com/codexpaw/collatz-conjecture-research) · [Citation metadata](CITATION.cff). Cite a particular commit or its archived version. Archived release [v2026.12.22](https://doi.org/10.5281/zenodo.25530084) · Version DOI: [10.5281/zenodo.25530084](https://doi.org/10.5281/zenodo.25530084).

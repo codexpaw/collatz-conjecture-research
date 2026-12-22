@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "If you use this work, please cite a specific repository version or its archived release."
 title: "Collatz Conjecture Research"
 type: software
+version: "2026.12.22"
+doi: "10.5281/zenodo.25530084"
 authors:
   - name: "Collatz Conjecture Research Project"
 repository-code: "https://github.com/codexpaw/collatz-conjecture-research"
